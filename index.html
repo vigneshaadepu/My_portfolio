@@ -1,0 +1,2455 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <title>Vignesh Aadepu | Computer Science Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>tailwind.config = { theme: { extend: { colors: { primary: '#00F3FF', secondary: '#9D00FF' }, borderRadius: { 'none': '0px', 'sm': '4px', DEFAULT: '8px', 'md': '12px', 'lg': '16px', 'xl': '20px', '2xl': '24px', '3xl': '32px', 'full': '9999px', 'button': '8px' } } } }</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        :where([class^="ri-"])::before {
+            content: "\f3c2";
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0A0A1F;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .font-orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .text-gradient {
+            background: linear-gradient(90deg, #00F3FF, #9D00FF);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .glow {
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.7), 0 0 20px rgba(0, 243, 255, 0.5);
+        }
+
+        .glow-violet {
+            text-shadow: 0 0 10px rgba(157, 0, 255, 0.7), 0 0 20px rgba(157, 0, 255, 0.5);
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 243, 255, 0.2);
+            border: 1px solid rgba(0, 243, 255, 0.3);
+        }
+
+        .project-card .glass-card:hover {
+            transform: none !important;
+        }
+
+        .btn-neon {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            z-index: 1;
+        }
+
+        .btn-neon:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #00F3FF, #9D00FF);
+            opacity: 0;
+            z-index: -1;
+            transition: opacity 0.3s ease;
+        }
+
+        .btn-neon:hover:before {
+            opacity: 1;
+        }
+
+        .btn-neon:hover {
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.8), 0 0 30px rgba(157, 0, 255, 0.4);
+        }
+
+        .hidden-project {
+            display: none !important;
+        }
+
+        .progress-bar {
+            height: 2px;
+            background: linear-gradient(90deg, #00F3FF, #9D00FF);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            width: 0%;
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.7), 0 0 20px rgba(0, 243, 255, 0.5);
+        }
+
+        .timeline-line {
+            position: absolute;
+            width: 2px;
+            background: linear-gradient(to bottom, #00F3FF, #9D00FF);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.7), 0 0 20px rgba(0, 243, 255, 0.5);
+        }
+
+        .timeline-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #00F3FF, #9D00FF);
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.7), 0 0 20px rgba(0, 243, 255, 0.5);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #00F3FF, #9D00FF);
+            border-radius: 3px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, #9D00FF, #00F3FF);
+        }
+
+        input,
+        textarea {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #00F3FF;
+            box-shadow: 0 0 0 2px rgba(0, 243, 255, 0.2);
+            outline: none;
+        }
+
+        .cube-container {
+            perspective: 1000px;
+            width: 200px;
+            height: 200px;
+        }
+
+        .cube {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+        }
+
+        .cube-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            backface-visibility: hidden;
+        }
+
+        .cube-front {
+            transform: translateZ(100px);
+        }
+
+        .cube-back {
+            transform: rotateY(180deg) translateZ(100px);
+        }
+
+        .cube-right {
+            transform: rotateY(90deg) translateZ(100px);
+        }
+
+        .cube-left {
+            transform: rotateY(-90deg) translateZ(100px);
+        }
+
+        .cube-top {
+            transform: rotateX(90deg) translateZ(100px);
+        }
+
+        .cube-bottom {
+            transform: rotateX(-90deg) translateZ(100px);
+        }
+
+        .skill-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #00F3FF, #9D00FF);
+            border-radius: 4px;
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+        }
+
+        .project-card {
+            perspective: 1000px;
+        }
+
+        .project-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .project-card[data-flipped="true"] .project-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .project-card-front,
+        .project-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 8px;
+        }
+
+        .project-card-back {
+            transform: rotateY(180deg);
+        }
+
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.05); }
+        }
+
+        .animate-pulse-slow {
+            animation: pulse-slow 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .typewriter {
+            overflow: hidden;
+            border-right: 2px solid #00F3FF;
+            white-space: nowrap;
+            margin: 0 auto;
+            animation: typing 3.5s steps(30, end), blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from {
+                width: 0
+            }
+
+            to {
+                width: 100%
+            }
+        }
+
+        @keyframes blink-caret {
+
+            from,
+            to {
+                border-color: transparent
+            }
+
+            50% {
+                border-color: #00F3FF
+            }
+        }
+
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .magnetic-button {
+            transition: transform 0.3s ease;
+        }
+
+        .carousel-container {
+            perspective: 1000px;
+        }
+
+        .carousel {
+            transform-style: preserve-3d;
+            transition: transform 1s;
+        }
+
+        .carousel-item {
+            position: absolute;
+            backface-visibility: hidden;
+            transition: all 0.5s ease;
+        }
+
+        .project-face {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+
+<body class="custom-scrollbar">
+    <div class="progress-bar" id="progress-bar"></div>
+    <div id="canvas-container"></div>
+    <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300" id="navbar">
+        <div class="glass px-6 py-4">
+            <div class="container mx-auto flex justify-between items-center">
+                <a href="#" class="text-2xl font-['Pacifico'] text-gradient">Vignesh Aadepu</a>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#about"
+                        class="magnetic-button font-orbitron text-sm hover:text-primary transition-colors">About</a>
+                    <a href="#journey"
+                        class="magnetic-button font-orbitron text-sm hover:text-primary transition-colors">Journey</a>
+                    <a href="#skills"
+                        class="magnetic-button font-orbitron text-sm hover:text-primary transition-colors">Skills</a>
+                    <a href="#projects"
+                        class="magnetic-button font-orbitron text-sm hover:text-primary transition-colors">Projects</a>
+                    <a href="#code-arena"
+                        class="magnetic-button font-orbitron text-sm hover:text-primary transition-colors">Arena</a>
+                    <a href="#achievements"
+                        class="magnetic-button font-orbitron text-sm hover:text-primary transition-colors">Achievements</a>
+                    <a href="certifications.html"
+                        class="magnetic-button font-orbitron text-sm text-primary font-bold hover:text-primary transition-colors">Certifications</a>
+                    <a href="#contact"
+                        class="magnetic-button font-orbitron text-sm hover:text-primary transition-colors">Contact</a>
+                </nav>
+                <button class="md:hidden w-12 h-12 flex items-center justify-center rounded-lg hover:bg-white/10" id="menu-toggle">
+                    <i class="ri-menu-line text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <div class="glass px-6 py-2 hidden" id="mobile-menu">
+            <nav class="flex flex-col space-y-2">
+                <a href="#about" class="font-orbitron text-base hover:text-primary transition-colors block py-3 px-2">About</a>
+                <a href="#journey" class="font-orbitron text-base hover:text-primary transition-colors block py-3 px-2">Journey</a>
+                <a href="#skills" class="font-orbitron text-base hover:text-primary transition-colors block py-3 px-2">Skills</a>
+                <a href="#projects" class="font-orbitron text-base hover:text-primary transition-colors block py-3 px-2">Projects</a>
+                <a href="#code-arena" class="font-orbitron text-base hover:text-primary transition-colors block py-3 px-2">Arena</a>
+                <a href="#achievements" class="font-orbitron text-base hover:text-primary transition-colors block py-3 px-2">Achievements</a>
+                <a href="certifications.html" class="font-orbitron text-base text-primary font-bold hover:text-primary transition-colors block py-3 px-2">Certifications</a>
+                <a href="#contact" class="font-orbitron text-base hover:text-primary transition-colors block py-3 px-2">Contact</a>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section class="min-h-screen flex items-center justify-center relative overflow-hidden py-20 px-4" id="hero">
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent to-[#0A0A1F] z-10"></div>
+            <div class="container mx-auto relative z-20 text-center">
+                <div class="mb-8">
+                    <div id="monogram-container" class="w-40 h-40 mx-auto mb-8"></div>
+                </div>
+                <h1 class="font-orbitron text-4xl md:text-6xl mb-4 glow">
+                    <span class="text-gradient">Hi, I'm Vignesh Aadepu</span>
+                </h1>
+                <div class="h-8 overflow-hidden">
+                    <p id="typewriter" class="font-orbitron text-xl md:text-2xl mb-8 inline-block"></p>
+                </div>
+                <div class="mt-6 flex justify-center">
+                    <div class="px-4 py-3 bg-primary/10 border border-primary/30 rounded-2xl md:rounded-full flex flex-col md:flex-row items-center justify-center backdrop-blur-sm animate-pulse-slow max-w-[95%] mx-auto text-center gap-2 md:gap-0">
+                        <div class="flex items-center">
+                            <span class="w-2 h-2 bg-primary rounded-full mr-2 shadow-[0_0_8px_rgba(0,243,255,0.8)]"></span>
+                            <span class="font-orbitron text-[10px] md:text-xs text-gray-200 tracking-wider whitespace-nowrap mr-2">Open to:</span>
+                        </div>
+                        <span class="font-orbitron text-[10px] md:text-xs text-primary font-bold tracking-wider leading-relaxed">Software Engineering Internships / AI-ML Internships / Research Collaborations</span>
+                    </div>
+                </div>
+                <div class="mt-12">
+                    <a href="#contact"
+                        class="btn-neon font-orbitron px-8 py-3 rounded-button text-white border border-primary inline-block hover:bg-primary/10 transition-all whitespace-nowrap">
+                        Let's Connect
+                    </a>
+                </div>
+            </div>
+        </section>
+        <section id="about" class="py-20 px-4 relative">
+            <div class="container mx-auto">
+                <h2 class="font-orbitron text-3xl md:text-4xl mb-16 text-center glow">
+                    <span class="text-gradient">About Me</span>
+                </h2>
+                <div class="relative">
+                    <div class="timeline-line hidden md:block"></div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+                        <!-- Left Side: Education -->
+                        <div class="relative flex flex-col h-full">
+                            <div class="timeline-dot hidden md:block" style="top: 20%;"></div>
+                            <div class="glass-card p-8 md:ml-8 mb-8">
+                                <h3 class="font-orbitron text-2xl mb-8 text-primary border-b border-primary/20 pb-2">Education</h3>
+                                <div class="space-y-8 text-left">
+                                    <div class="relative pl-6 border-l-2 border-primary/20">
+                                        <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-primary/30 border border-primary"></div>
+                                        <div class="flex flex-col mb-1">
+                                            <span class="font-orbitron text-base text-gray-400">2023 - 2027</span>
+                                            <span class="text-primary text-lg font-bold">Andhra Loyola Institute of Engineering & Technology</span>
+                                        </div>
+                                        <p class="text-lg text-gray-200">B.Tech in Computer Science Engineering (Currently Pursuing)</p>
+                                        <p class="text-base text-primary mt-1 font-black tracking-widest">CGPA: 8.5</p>
+                                    </div>
+                                    <div class="relative pl-6 border-l-2 border-primary/20">
+                                        <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-primary/30 border border-primary"></div>
+                                        <div class="flex flex-col mb-1">
+                                            <span class="font-orbitron text-base text-gray-400">2021 - 2023</span>
+                                            <span class="text-primary text-lg font-bold">Vijaya Joythi Junior College</span>
+                                        </div>
+                                        <p class="text-lg text-gray-200">Class XII (State Board) | MPC Stream | Aggregate: 97.6%</p>
+                                    </div>
+                                    <div class="relative pl-6 border-l-2 border-primary/20">
+                                        <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-primary/30 border border-primary"></div>
+                                        <div class="flex flex-col mb-1">
+                                            <span class="font-orbitron text-base text-gray-400">2021</span>
+                                            <span class="text-primary text-lg font-bold">Municipal High School</span>
+                                        </div>
+                                        <p class="text-lg text-gray-200">Class X | GPA: 9.74</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Impact Stats Card -->
+                            <div class="glass-card p-8 md:ml-8 flex-grow flex flex-col justify-center">
+                                <div class="grid grid-cols-4 gap-2">
+                                    <div class="text-center group">
+                                        <div class="w-10 h-10 mx-auto mb-3 flex items-center justify-center bg-primary/10 rounded-full group-hover:bg-primary/20 transition-colors">
+                                            <i class="ri-code-s-slash-line text-lg text-primary"></i>
+                                        </div>
+                                        <div class="text-2xl font-bold text-primary mb-1"><span class="counter" data-target="10">0</span>+</div>
+                                        <p class="text-[10px] text-gray-400 font-orbitron uppercase tracking-widest">Projects</p>
+                                    </div>
+                                    <div class="text-center group border-l border-white/5">
+                                        <div class="w-10 h-10 mx-auto mb-3 flex items-center justify-center bg-secondary/10 rounded-full group-hover:bg-secondary/20 transition-colors">
+                                            <i class="ri-medal-line text-lg text-secondary"></i>
+                                        </div>
+                                        <div class="text-2xl font-bold text-secondary mb-1"><span class="counter" data-target="30">0</span>+</div>
+                                        <p class="text-[10px] text-gray-400 font-orbitron uppercase tracking-widest">Beaten</p>
+                                    </div>
+                                    <div class="text-center group border-l border-white/5">
+                                        <div class="w-10 h-10 mx-auto mb-3 flex items-center justify-center bg-primary/10 rounded-full group-hover:bg-primary/20 transition-colors">
+                                            <i class="ri-file-list-3-line text-lg text-primary"></i>
+                                        </div>
+                                        <div class="text-2xl font-bold text-primary mb-1"><span class="counter" data-target="1">0</span></div>
+                                        <p class="text-[10px] text-gray-400 font-orbitron uppercase tracking-widest">Paper</p>
+                                    </div>
+                                    <div class="text-center group border-l border-white/5">
+                                        <div class="w-10 h-10 mx-auto mb-3 flex items-center justify-center bg-secondary/10 rounded-full group-hover:bg-secondary/20 transition-colors">
+                                            <i class="ri-graduation-cap-line text-lg text-secondary"></i>
+                                        </div>
+                                        <div class="text-2xl font-bold text-secondary mb-1"><span class="counter" data-target="8.5" data-decimal="true">0.0</span></div>
+                                        <p class="text-[10px] text-gray-400 font-orbitron uppercase tracking-widest">CGPA</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Side: Photo and Objective -->
+                        <div class="space-y-8">
+                            <div class="relative">
+                                <div class="timeline-dot hidden md:block" style="top: 50%;"></div>
+                                <div class="glass-card p-10 md:mr-8 flex flex-col items-center justify-center">
+                                    <div class="w-64 h-64 mb-6 rounded-full overflow-hidden border-4 border-primary shadow-[0_0_30px_rgba(0,243,255,0.6)]"
+                                        style="background-image: url('profile.jpg'); background-size: cover; background-position: center;">
+                                    </div>
+                                    <h3 class="font-orbitron text-3xl mb-2 text-center text-primary uppercase tracking-tighter">Vignesh Aadepu</h3>
+                                    <p class="text-center text-lg text-gray-300 font-semibold italic">Computer Science Engineer & AI Architect</p>
+                                </div>
+                            </div>
+                            <div class="relative">
+                                <div class="timeline-dot hidden md:block" style="top: 50%;"></div>
+                                <div class="glass-card p-10 md:mr-8 border-l-4 border-primary">
+                                    <h3 class="font-orbitron text-2xl mb-6 text-primary border-b border-primary/20 pb-2">Objective</h3>
+                                    <ul class="space-y-6 text-xl text-gray-200">
+                                        <li class="flex items-start">
+                                            <span class="text-primary mr-4 font-bold font-orbitron">˃</span>
+                                            <span class="leading-relaxed">CS undergrad at ALIET (2027) with hands-on projects in AI, full-stack, and cloud deployment. Experienced with Python, FastAPI, PyTorch, and AWS.</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-primary mr-4 font-bold font-orbitron">˃</span>
+                                            <span class="leading-relaxed">Seeking a software/ML engineering internship to apply deep learning and scalable architecture expertise.</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="journey" class="py-20 px-4 relative overflow-hidden">
+            <div class="container mx-auto">
+                <h2 class="font-orbitron text-3xl md:text-4xl mb-16 text-center glow">
+                    <span class="text-gradient">My Journey</span>
+                </h2>
+                <div class="relative">
+                    <div class="absolute left-1/2 transform -translate-x-1/2 h-full w-0.5 bg-gradient-to-b from-primary via-secondary to-primary opacity-30 shadow-[0_0_15px_rgba(0,243,255,0.5)] hidden md:block"></div>
+                    
+                    <div class="space-y-16">
+                        <!-- 1. 2023 Milestone -->
+                        <div class="relative flex flex-col md:flex-row items-center md:justify-normal md:odd:flex-row-reverse group">
+                            <div class="flex items-center justify-center w-12 h-12 rounded-full bg-[#0A0A1F] border-2 border-primary shadow-[0_0_15px_rgba(0,243,255,0.5)] z-10 mb-4 md:mb-0 md:absolute md:left-1/2 md:transform md:-translate-x-1/2">
+                                <span class="font-orbitron text-xs text-primary font-bold">2023</span>
+                            </div>
+                            <div class="w-full md:w-[45%] glass-card p-6 transform transition-all duration-500 hover:scale-105">
+                                <h3 class="font-orbitron text-xl text-primary mb-2">Started Engineering Journey</h3>
+                                <p class="text-gray-300 text-base">Joined ALIET — began my Computer Science Engineering journey with a focus on core programming and problem solving.</p>
+                            </div>
+                        </div>
+
+                        <!-- 2. 2025 Milestone: AWS -->
+                        <div class="relative flex flex-col md:flex-row items-center md:justify-normal md:odd:flex-row-reverse group">
+                            <div class="flex items-center justify-center w-12 h-12 rounded-full bg-[#0A0A1F] border-2 border-secondary shadow-[0_0_15px_rgba(157,0,255,0.5)] z-10 mb-4 md:mb-0 md:absolute md:left-1/2 md:transform md:-translate-x-1/2">
+                                <span class="font-orbitron text-xs text-secondary font-bold">2025</span>
+                            </div>
+                            <div class="w-full md:w-[45%] glass-card p-6 transform transition-all duration-500 hover:scale-105">
+                                <h3 class="font-orbitron text-xl text-secondary mb-2">AWS DevOps Internship</h3>
+                                <p class="text-gray-300 text-base">Gained hands-on experience on AWS, deploying applications on EC2 with Load Balancers/Route 53 for high availability.</p>
+                            </div>
+                        </div>
+
+                        <!-- 3. 2025 Milestone: Smart Tech -->
+                        <div class="relative flex flex-col md:flex-row items-center md:justify-normal md:odd:flex-row-reverse group">
+                            <div class="flex items-center justify-center w-12 h-12 rounded-full bg-[#0A0A1F] border-2 border-primary shadow-[0_0_15px_rgba(0,243,255,0.5)] z-10 mb-4 md:mb-0 md:absolute md:left-1/2 md:transform md:-translate-x-1/2">
+                                <span class="font-orbitron text-xs text-primary font-bold">2025</span>
+                            </div>
+                            <div class="w-full md:w-[45%] glass-card p-6 transform transition-all duration-500 hover:scale-105">
+                                <h3 class="font-orbitron text-xl text-primary mb-2">Smart Tech Hackathon</h3>
+                                <p class="text-gray-300 text-base">Finished at 4th place in the <b>Smart Tech Hackathon</b> (AOTMS) by developing <b>FacePulse</b>, an AI-based attendance system.</p>
+                            </div>
+                        </div>
+
+                        <!-- 4. 2025 Milestone: Innovathon -->
+                        <div class="relative flex flex-col md:flex-row items-center md:justify-normal md:odd:flex-row-reverse group">
+                            <div class="flex items-center justify-center w-12 h-12 rounded-full bg-[#0A0A1F] border-2 border-secondary shadow-[0_0_15px_rgba(157,0,255,0.5)] z-10 mb-4 md:mb-0 md:absolute md:left-1/2 md:transform md:-translate-x-1/2">
+                                <span class="font-orbitron text-xs text-secondary font-bold">2025</span>
+                            </div>
+                            <div class="w-full md:w-[45%] glass-card p-6 transform transition-all duration-500 hover:scale-105">
+                                <h3 class="font-orbitron text-xl text-secondary mb-2">Won CSE Innovathon</h3>
+                                <p class="text-gray-300 text-base">Won 1st Prize in CSE Dept. Innovathon at ALIET with <b>EcoTwin</b>, competing among ~75 teams (400+ students).</p>
+                            </div>
+                        </div>
+
+                        <!-- 5. 2025 Milestone: A-Hacks -->
+                        <div class="relative flex flex-col md:flex-row items-center md:justify-normal md:odd:flex-row-reverse group">
+                            <div class="flex items-center justify-center w-12 h-12 rounded-full bg-[#0A0A1F] border-2 border-primary shadow-[0_0_15px_rgba(0,243,255,0.5)] z-10 mb-4 md:mb-0 md:absolute md:left-1/2 md:transform md:-translate-x-1/2">
+                                <span class="font-orbitron text-xs text-primary font-bold">2025</span>
+                            </div>
+                            <div class="w-full md:w-[45%] glass-card p-6 transform transition-all duration-500 hover:scale-105">
+                                <h3 class="font-orbitron text-xl text-primary mb-2">Won A-Hacks Hackathon</h3>
+                                <p class="text-gray-300 text-base">Won 1st Place at A-Hacks 24Hr Hackathon, ALIET — built <b>Krishi AI</b> competing against 30+ teams.</p>
+                            </div>
+                        </div>
+
+                        <!-- 6. 2026 Milestone: VISION-X -->
+                        <div class="relative flex flex-col md:flex-row items-center md:justify-normal md:odd:flex-row-reverse group">
+                            <div class="flex items-center justify-center w-12 h-12 rounded-full bg-[#0A0A1F] border-2 border-secondary shadow-[0_0_15px_rgba(157,0,255,0.5)] z-10 mb-4 md:mb-0 md:absolute md:left-1/2 md:transform md:-translate-x-1/2">
+                                <span class="font-orbitron text-xs text-secondary font-bold">2026</span>
+                            </div>
+                            <div class="w-full md:w-[45%] glass-card p-6 transform transition-all duration-500 hover:scale-105">
+                                <h3 class="font-orbitron text-xl text-secondary mb-2">VISION-X 2026</h3>
+                                <p class="text-gray-300 text-base">Participated in the 36-hour hackathon at Swarnandhra College of Engineering and Technology, developing <b>InsureChain</b>.</p>
+                            </div>
+                        </div>
+
+                        <!-- 7. 2026 Milestone: Publication -->
+                        <div class="relative flex flex-col md:flex-row items-center md:justify-normal md:odd:flex-row-reverse group">
+                            <div class="flex items-center justify-center w-12 h-12 rounded-full bg-[#0A0A1F] border-2 border-primary shadow-[0_0_15px_rgba(0,243,255,0.5)] z-10 mb-4 md:mb-0 md:absolute md:left-1/2 md:transform md:-translate-x-1/2">
+                                <span class="font-orbitron text-xs text-primary font-bold">2026</span>
+                            </div>
+                            <div class="w-full md:w-[45%] glass-card p-6 transform transition-all duration-500 hover:scale-105">
+                                <h3 class="font-orbitron text-xl text-primary mb-2">International Publication</h3>
+                                <p class="text-gray-300 text-base">Published Research Paper at <b>ICACSIS-2026</b> International Conference for ML-based Malnutrition Detection.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="skills" class="py-20 px-4 relative bg-[#080818]">
+            <div class="container mx-auto">
+                <h2 class="font-orbitron text-3xl md:text-4xl mb-16 text-center glow">
+                    <span class="text-gradient">Technical Skills</span>
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="glass-card p-6 h-full">
+                        <div class="w-12 h-12 flex items-center justify-center mb-4 bg-primary/10 rounded-full">
+                            <i class="ri-code-s-slash-line text-2xl text-primary"></i>
+                        </div>
+                        <h3 class="font-orbitron text-xl mb-4 text-primary">Languages & Web</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between">
+                                    <span>Python & Java</span>
+                                    <span>80%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 80%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between">
+                                    <span>HTML / CSS / JavaScript</span>
+                                    <span>82%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 82%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between">
+                                    <span>FastAPI & Flask</span>
+                                    <span>75%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 75%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between">
+                                    <span>REST APIs & Backend Integration</span>
+                                    <span>80%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 80%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between">
+                                    <span>React, TailwindCSS & TypeScript</span>
+                                    <span>70%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 70%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass-card p-6 h-full">
+                        <div class="w-12 h-12 flex items-center justify-center mb-4 bg-primary/10 rounded-full">
+                            <i class="ri-server-line text-2xl text-primary"></i>
+                        </div>
+                        <h3 class="font-orbitron text-xl mb-4 text-primary">Cloud & Backend</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between">
+                                    <span>AWS (EC2, Route 53)</span>
+                                    <span>76%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 76%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between">
+                                    <span>DevOps & Deployment</span>
+                                    <span>72%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 72%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between">
+                                    <span>MySQL / SQLite</span>
+                                    <span>70%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 70%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between">
+                                    <span>PyTorch (Deep Learning)</span>
+                                    <span>68%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 68%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between">
+                                    <span>OpenCV (ML/Computer Vision)</span>
+                                    <span>67%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 67%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass-card p-6 h-full">
+                        <div class="w-12 h-12 flex items-center justify-center mb-4 bg-primary/10 rounded-full">
+                            <i class="ri-tools-line text-2xl text-primary"></i>
+                        </div>
+                        <h3 class="font-orbitron text-xl mb-4 text-primary">Core Concepts</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between">
+                                    <span>Data Structures</span>
+                                    <span>78%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 78%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between">
+                                    <span>Object-Oriented Programming</span>
+                                    <span>80%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 80%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between">
+                                    <span>Probability & Statistics</span>
+                                    <span>72%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 72%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between">
+                                    <span>Git & GitHub</span>
+                                    <span>75%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 75%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between">
+                                    <span>System & Product Design</span>
+                                    <span>68%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 68%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-16 flex justify-center">
+                    <div class="cube-container" id="cube-container">
+                        <div class="cube" id="cube">
+                            <div
+                                class="cube-face cube-front project-face flex flex-col items-center justify-center text-center">
+                                <i class="ri-code-box-line text-4xl text-primary mb-2"></i>
+                                <span class="font-orbitron text-sm">Python</span>
+                            </div>
+                            <div
+                                class="cube-face cube-back project-face flex flex-col items-center justify-center text-center">
+                                <i class="ri-java-line text-4xl text-primary mb-2"></i>
+                                <span class="font-orbitron text-sm">Java</span>
+                            </div>
+                            <div
+                                class="cube-face cube-right project-face flex flex-col items-center justify-center text-center">
+                                <i class="ri-robot-line text-4xl text-primary mb-2"></i>
+                                <span class="font-orbitron text-sm leading-tight">Machine<br>Learning</span>
+                            </div>
+                            <div
+                                class="cube-face cube-left project-face flex flex-col items-center justify-center text-center">
+                                <i class="ri-brain-line text-4xl text-primary mb-2"></i>
+                                <span class="font-orbitron text-sm leading-tight">Deep<br>Learning</span>
+                            </div>
+                            <div
+                                class="cube-face cube-top project-face flex flex-col items-center justify-center text-center">
+                                <i class="ri-bar-chart-box-line text-4xl text-primary mb-2"></i>
+                                <span class="font-orbitron text-sm leading-tight">Data Processing<br>& Analysis</span>
+                            </div>
+                            <div
+                                class="cube-face cube-bottom project-face flex flex-col items-center justify-center text-center">
+                                <i class="ri-layout-masonry-line text-4xl text-primary mb-2"></i>
+                                <span class="font-orbitron text-sm">Full Stack</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="projects" class="py-20 px-4 relative">
+            <div class="container mx-auto">
+                <h2 class="font-orbitron text-3xl md:text-4xl mb-16 text-center glow">
+                    <span class="text-gradient">Featured Projects</span>
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Project 1: EcoTwin -->
+                    <div class="project-card h-80">
+                        <div class="project-card-inner h-full">
+                            <div class="project-card-front project-face p-6 flex flex-col">
+                                <div class="h-40 mb-4 rounded overflow-hidden"
+                                    style="background-image: url('project_images/ecotwin.png'); background-size: cover; background-position: center;">
+                                </div>
+                                <h3 class="font-orbitron text-2xl mb-2 text-primary">EcoTwin</h3>
+                                <p class="text-base text-gray-300">AI-driven sustainability platform</p>
+                            </div>
+                            <div class="project-card-back project-face p-6 flex flex-col">
+                                <h3 class="font-orbitron text-2xl mb-4 text-primary">EcoTwin</h3>
+                                <p class="text-base mb-4 overflow-y-auto custom-scrollbar flex-grow">Tracks and predicts
+                                    global sustainability metrics using AI models. Features interactive dashboards,
+                                    simulations, and anomaly detection. Includes 3D visualization and smart policy
+                                    optimization insights.</p>
+                                <div class="flex flex-wrap gap-2 mb-4">
+                                    <span
+                                        class="text-sm bg-primary/20 text-primary px-2 py-1 rounded-full">TypeScript</span>
+                                    <span class="text-sm bg-primary/20 text-primary px-2 py-1 rounded-full">Hono</span>
+                                    <span
+                                        class="text-sm bg-primary/20 text-primary px-2 py-1 rounded-full">Three.js</span>
+                                    <span class="text-sm bg-primary/20 text-primary px-2 py-1 rounded-full">Plotly /
+                                        Chart.js</span>
+                                </div>
+                                <div class="mt-auto flex">
+                                    <a href="https://github.com/vigneshaadepu/Ecotwin" target="_blank"
+                                        class="btn-neon text-sm px-4 py-1.5 rounded-button text-white border border-primary inline-flex items-center hover:bg-primary/10 transition-all whitespace-nowrap">
+                                        <i class="ri-github-fill mr-1 text-base"></i> GitHub
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 2: Krishi AI -->
+                    <div class="project-card h-80">
+                        <div class="project-card-inner h-full">
+                            <div class="project-card-front project-face p-6 flex flex-col">
+                                <div class="h-40 mb-4 rounded overflow-hidden"
+                                    style="background-image: url('project_images/krishi_ai.png'); background-size: cover; background-position: center;">
+                                </div>
+                                <h3 class="font-orbitron text-2xl mb-2 text-primary">Krishi AI</h3>
+                                <p class="text-base text-gray-300">AI-powered smart farming assistant</p>
+                            </div>
+                            <div class="project-card-back project-face p-6 flex flex-col">
+                                <h3 class="font-orbitron text-2xl mb-4 text-primary">Krishi AI</h3>
+                                <p class="text-base mb-4 overflow-y-auto custom-scrollbar flex-grow">Analyzes plant
+                                    health, soil, and pests using AI models. Provides crop recommendations and smart
+                                    farming insights. Includes chatbot support for real-time agricultural guidance.</p>
+                                <div class="flex flex-wrap gap-2 mb-4">
+                                    <span
+                                        class="text-sm bg-primary/20 text-primary px-2 py-1 rounded-full">Python</span>
+                                    <span
+                                        class="text-sm bg-primary/20 text-primary px-2 py-1 rounded-full">FastAPI</span>
+                                    <span
+                                        class="text-sm bg-primary/20 text-primary px-2 py-1 rounded-full">PyTorch</span>
+                                    <span
+                                        class="text-sm bg-primary/20 text-primary px-2 py-1 rounded-full">OpenCV</span>
+                                    <span
+                                        class="text-sm bg-primary/20 text-primary px-2 py-1 rounded-full">Scikit-Learn</span>
+                                </div>
+                                <div class="mt-auto flex">
+                                    <a href="https://github.com/vigneshaadepu/Krishi-Ai" target="_blank"
+                                        class="btn-neon text-sm px-4 py-1.5 rounded-button text-white border border-primary inline-flex items-center hover:bg-primary/10 transition-all whitespace-nowrap">
+                                        <i class="ri-github-fill mr-1 text-base"></i> GitHub
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 3: NexoraQuiz -->
+                    <div class="project-card h-80">
+                        <div class="project-card-inner h-full">
+                            <div class="project-card-front project-face p-6 flex flex-col">
+                                <div class="h-40 mb-4 rounded overflow-hidden"
+                                    style="background-image: url('project_images/nexoraquiz.png'); background-size: cover; background-position: center;">
+                                </div>
+                                <h3 class="font-orbitron text-2xl mb-2 text-primary">NexoraQuiz</h3>
+                                <p class="text-base text-gray-300">Interactive coding quiz platform</p>
+                            </div>
+                            <div class="project-card-back project-face p-6 flex flex-col">
+                                <h3 class="font-orbitron text-2xl mb-4 text-primary">NexoraQuiz</h3>
+                                <p class="text-base mb-4 overflow-y-auto custom-scrollbar flex-grow">A web-based
+                                    platform for programming quizzes across multiple languages with automated email
+                                    result delivery. Features real-time scoring and gamified feedback.</p>
+                                <div class="flex flex-wrap gap-2 mb-4">
+                                    <span
+                                        class="text-sm bg-primary/20 text-primary px-2 py-1 rounded-full">Django</span>
+                                    <span
+                                        class="text-sm bg-primary/20 text-primary px-2 py-1 rounded-full">HTML/CSS/JS</span>
+                                    <span
+                                        class="text-sm bg-primary/20 text-primary px-2 py-1 rounded-full">Bootstrap</span>
+                                    <span
+                                        class="text-sm bg-primary/20 text-primary px-2 py-1 rounded-full">Python</span>
+                                </div>
+                                <div class="mt-auto flex">
+                                    <a href="https://github.com/vigneshaadepu/Nexora_Quiz" target="_blank"
+                                        class="btn-neon text-sm px-4 py-1.5 rounded-button text-white border border-primary inline-flex items-center hover:bg-primary/10 transition-all whitespace-nowrap">
+                                        <i class="ri-github-fill mr-1 text-base"></i> GitHub
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 4: Nutriscan AI -->
+                    <div class="project-card h-80">
+                        <div class="project-card-inner h-full">
+                            <div class="project-card-front project-face p-6 flex flex-col">
+                                <div class="h-40 mb-4 rounded overflow-hidden"
+                                    style="background-image: url('project_images/nutriscanai.png'); background-size: cover; background-position: center;">
+                                </div>
+                                <h3 class="font-orbitron text-2xl mb-2 text-primary">Nutriscan AI</h3>
+                                <p class="text-base text-gray-300">AI-powered clinical support system</p>
+                            </div>
+                            <div class="project-card-back project-face p-6 flex flex-col">
+                                <h3 class="font-orbitron text-2xl mb-4 text-primary">Nutriscan AI</h3>
+                                <p class="text-base mb-4 overflow-y-auto custom-scrollbar flex-grow">NutriScan AI is an
+                                    AI-powered clinical support system for early detection of childhood malnutrition. It
+                                    uses computer vision and WHO-based analysis to assess growth and classify
+                                    nutritional status. Research published at ICACSIS-2026 international conference. <a
+                                        href="https://zenodo.org/records/19473946" target="_blank"
+                                        class="text-primary underline">[Read Paper]</a></p>
+                                <div class="flex flex-wrap gap-2 mb-4">
+                                    <span
+                                        class="text-sm bg-primary/20 text-primary px-2 py-1 rounded-full">Python</span>
+                                    <span class="text-sm bg-primary/20 text-primary px-2 py-1 rounded-full">Computer
+                                        Vision</span>
+                                    <span class="text-sm bg-primary/20 text-primary px-2 py-1 rounded-full">Deep
+                                        Learning</span>
+                                    <span class="text-sm bg-primary/20 text-primary px-2 py-1 rounded-full">Flask</span>
+                                </div>
+                                <div class="mt-auto flex">
+                                    <a href="https://github.com/vigneshaadepu/Malnutrition_detection" target="_blank"
+                                        class="btn-neon text-sm px-4 py-1.5 rounded-button text-white border border-primary inline-flex items-center hover:bg-primary/10 transition-all whitespace-nowrap">
+                                        <i class="ri-github-fill mr-1 text-base"></i> GitHub
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 5: STEG -->
+                    <div class="project-card h-80">
+                        <div class="project-card-inner h-full">
+                            <div class="project-card-front project-face p-6 flex flex-col">
+                                <div class="h-40 mb-4 rounded overflow-hidden"
+                                    style="background-image: url('project_images/steg.png'); background-size: cover; background-position: center;">
+                                </div>
+                                <h3 class="font-orbitron text-2xl mb-2 text-primary">STEG</h3>
+                                <p class="text-base text-gray-300">Hidden encrypted communication system</p>
+                            </div>
+                            <div class="project-card-back project-face p-6 flex flex-col">
+                                <h3 class="font-orbitron text-2xl mb-4 text-primary">STEG</h3>
+                                <p class="text-base mb-4 overflow-y-auto custom-scrollbar flex-grow">Hides encrypted
+                                    messages within images for secure communication. Uses dual-layer protection with
+                                    encryption and steganography.</p>
+                                <div class="flex flex-wrap gap-2 mb-4">
+                                    <span
+                                        class="text-sm bg-primary/20 text-primary px-2 py-1 rounded-full">Python</span>
+                                    <span class="text-sm bg-primary/20 text-primary px-2 py-1 rounded-full">Flask</span>
+                                    <span
+                                        class="text-sm bg-primary/20 text-primary px-2 py-1 rounded-full">PyCryptodome</span>
+                                    <span
+                                        class="text-sm bg-primary/20 text-primary px-2 py-1 rounded-full">SQLite</span>
+                                </div>
+                                <div class="mt-auto flex">
+                                    <a href="https://github.com/vigneshaadepu/Steganography" target="_blank"
+                                        class="btn-neon text-sm px-4 py-1.5 rounded-button text-white border border-primary inline-flex items-center hover:bg-primary/10 transition-all whitespace-nowrap">
+                                        <i class="ri-github-fill mr-1 text-base"></i> GitHub
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 6: FacePulse -->
+                    <div class="project-card h-80">
+                        <div class="project-card-inner h-full">
+                            <div class="project-card-front project-face p-6 flex flex-col">
+                                <div class="h-40 mb-4 rounded overflow-hidden"
+                                    style="background-image: url('project_images/facepulse.png'); background-size: cover; background-position: center;">
+                                </div>
+                                <h3 class="font-orbitron text-2xl mb-2 text-primary">FacePulse</h3>
+                                <p class="text-base text-gray-300">AI-based face attendance system</p>
+                            </div>
+                            <div class="project-card-back project-face p-6 flex flex-col">
+                                <h3 class="font-orbitron text-2xl mb-4 text-primary">FacePulse</h3>
+                                <p class="text-base mb-4 overflow-y-auto custom-scrollbar flex-grow">Automates
+                                    attendance using facial recognition and geofencing, reducing manual attendance
+                                    errors. Ensures accurate and secure verification with real-time tracking.</p>
+                                <div class="flex flex-wrap gap-2 mb-4">
+                                    <span class="text-sm bg-primary/20 text-primary px-2 py-1 rounded-full">Python
+                                        (Flask)</span>
+                                    <span
+                                        class="text-sm bg-primary/20 text-primary px-2 py-1 rounded-full">OpenCV</span>
+                                    <span class="text-sm bg-primary/20 text-primary px-2 py-1 rounded-full">Pandas /
+                                        NumPy</span>
+                                </div>
+                                <div class="mt-auto flex">
+                                    <a href="https://github.com/vigneshaadepu/Facepulse" target="_blank"
+                                        class="btn-neon text-sm px-4 py-1.5 rounded-button text-white border border-primary inline-flex items-center hover:bg-primary/10 transition-all whitespace-nowrap">
+                                        <i class="ri-github-fill mr-1 text-base"></i> GitHub
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 7: InsureChain -->
+                    <div class="project-card h-80 hidden-project">
+                        <div class="project-card-inner h-full">
+                            <div class="project-card-front project-face p-6 flex flex-col">
+                                <div class="h-40 mb-4 rounded overflow-hidden"
+                                    style="background-image: url('project_images/insurechain.png'); background-size: cover; background-position: center;">
+                                </div>
+                                <h3 class="font-orbitron text-2xl mb-2 text-primary">InsureChain</h3>
+                                <p class="text-base text-gray-300">AI-powered MSME insurance platform</p>
+                            </div>
+                            <div class="project-card-back project-face p-6 flex flex-col">
+                                <h3 class="font-orbitron text-2xl mb-4 text-primary">InsureChain</h3>
+                                <p class="text-base mb-4 overflow-y-auto custom-scrollbar flex-grow">Provides MSMEs with
+                                    automated supply chain risk scoring and instant insurance coverage recommendations
+                                    using real-time data and analytics.</p>
+                                <div class="flex flex-wrap gap-2 mb-4">
+                                    <span
+                                        class="text-sm bg-primary/20 text-primary px-2 py-1 rounded-full">HTML/CSS/JS</span>
+                                    <span class="text-sm bg-primary/20 text-primary px-2 py-1 rounded-full">APIs</span>
+                                    <span class="text-sm bg-primary/20 text-primary px-2 py-1 rounded-full">AOS</span>
+                                    <span
+                                        class="text-sm bg-primary/20 text-primary px-2 py-1 rounded-full">SweetAlert2</span>
+                                </div>
+                                <div class="mt-auto flex">
+                                    <a href="https://github.com/vigneshaadepu/MSME_insurance" target="_blank"
+                                        class="btn-neon text-sm px-4 py-1.5 rounded-button text-white border border-primary inline-flex items-center hover:bg-primary/10 transition-all whitespace-nowrap">
+                                        <i class="ri-github-fill mr-1 text-base"></i> GitHub
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 8: EduTrack -->
+                    <div class="project-card h-80 hidden-project">
+                        <div class="project-card-inner h-full">
+                            <div class="project-card-front project-face p-6 flex flex-col">
+                                <div class="h-40 mb-4 rounded overflow-hidden"
+                                    style="background-image: url('project_images/edutrack.png'); background-size: cover; background-position: center;">
+                                </div>
+                                <h3 class="font-orbitron text-2xl mb-2 text-primary">EduTrack</h3>
+                                <p class="text-base text-gray-300">Automated Zoom attendance & analytics</p>
+                            </div>
+                            <div class="project-card-back project-face p-6 flex flex-col">
+                                <h3 class="font-orbitron text-2xl mb-4 text-primary">EduTrack</h3>
+                                <p class="text-base mb-4 overflow-y-auto custom-scrollbar flex-grow">Automates Zoom
+                                    attendance tracking with real-time webhooks and ML-powered student name matching.
+                                    Generates attendance reports, predictive analytics, and email summaries with
+                                    minimal manual effort.</p>
+                                <div class="flex flex-wrap gap-2 mb-4">
+                                    <span
+                                        class="text-sm bg-primary/20 text-primary px-2 py-1 rounded-full">Python</span>
+                                    <span
+                                        class="text-sm bg-primary/20 text-primary px-2 py-1 rounded-full">Flask</span>
+                                    <span
+                                        class="text-sm bg-primary/20 text-primary px-2 py-1 rounded-full">Scikit-learn</span>
+                                    <span
+                                        class="text-sm bg-primary/20 text-primary px-2 py-1 rounded-full">Celery</span>
+                                    <span
+                                        class="text-sm bg-primary/20 text-primary px-2 py-1 rounded-full">Redis</span>
+                                    <span
+                                        class="text-sm bg-primary/20 text-primary px-2 py-1 rounded-full">SQLAlchemy</span>
+                                </div>
+                                <div class="mt-auto flex">
+                                    <a href="https://github.com/vigneshaadepu/EduTrack" target="_blank"
+                                        class="btn-neon text-sm px-4 py-1.5 rounded-button text-white border border-primary inline-flex items-center hover:bg-primary/10 transition-all whitespace-nowrap">
+                                        <i class="ri-github-fill mr-1 text-base"></i> GitHub
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-12 flex justify-center gap-4">
+                    <a href="#" id="view-all-projects"
+                        class="btn-neon font-orbitron px-8 py-3 rounded-button text-white border border-primary inline-block hover:bg-primary/10 transition-all whitespace-nowrap">
+                        View All Projects
+                    </a>
+                </div>
+
+                <!-- Professional Highlights (Internship, Research, & Current) -->
+                <div class="mt-20">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <!-- 1. Internship Card -->
+                        <div class="glass-card p-8 h-full border-t-4 border-primary flex flex-col">
+                            <div class="flex items-center mb-6">
+                                <div class="w-12 h-12 flex items-center justify-center bg-primary/10 rounded-full mr-4">
+                                    <i class="ri-briefcase-line text-2xl text-primary"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-orbitron text-xl text-primary uppercase">Professional Internship</h3>
+                                    <p class="text-gray-400 text-xs">AWS Cloud Computing & DevOps</p>
+                                </div>
+                            </div>
+                            <div class="space-y-4 flex-grow">
+                                <div>
+                                    <h4 class="text-lg font-bold text-white">APSSDC — Intern</h4>
+                                    <p class="text-primary font-orbitron text-sm italic">8 weeks | 2025</p>
+                                </div>
+                                <ul class="list-disc list-inside text-gray-300 space-y-2 text-sm leading-relaxed">
+                                    <li>Deployed Python app across 3 instances behind ALB.</li>
+                                    <li>Achieved 95% uptime via robust health checks.</li>
+                                    <li>Reduced DNS propagation to &lt;2 min via Route 53.</li>
+                                </ul>
+                            </div>
+                            <div class="pt-6 mt-auto">
+                                <a href="https://drive.google.com/file/d/1NI7gUrRdt00Q13wjH8crKHFwKWOuXU83/view?usp=drive_link" target="_blank" class="text-primary hover:underline flex items-center font-orbitron text-xs">
+                                    <i class="ri-medal-line mr-2"></i> View Certificate
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- 2. Research Paper Card -->
+                        <div class="glass-card p-8 h-full border-t-4 border-[#ff00ff] shadow-[0_0_20px_rgba(255,0,255,0.2)] flex flex-col group hover:shadow-[0_0_30px_rgba(255,0,255,0.4)] transition-all duration-500">
+                            <div class="flex items-center mb-6">
+                                <div class="w-12 h-12 flex items-center justify-center bg-[#ff00ff]/10 rounded-full mr-4 group-hover:bg-[#ff00ff]/20 transition-colors">
+                                    <i class="ri-article-line text-2xl text-[#ff00ff]"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-orbitron text-xl text-[#ff00ff] uppercase glow-sm">Research Publication</h3>
+                                    <p class="text-gray-400 text-xs tracking-[0.2em]">International Conference Paper</p>
+                                </div>
+                            </div>
+                            <div class="space-y-4 flex-grow">
+                                <div>
+                                    <h4 class="text-lg font-bold text-white group-hover:text-[#ff00ff] transition-colors">"ML-based Malnutrition Detection"</h4>
+                                    <p class="text-[#ff00ff] font-orbitron text-sm italic font-bold">ICACSIS-2026</p>
+                                </div>
+                                <p class="text-gray-200 text-base leading-relaxed">
+                                    Developed an AI clinical support system using Computer Vision and WHO-based analysis for early detection and growth classification.
+                                </p>
+                            </div>
+                            <div class="pt-6 mt-auto">
+                                <a href="https://zenodo.org/records/19473946" target="_blank" class="btn-neon font-orbitron px-6 py-2.5 rounded-button text-white border border-[#ff00ff] inline-block hover:bg-[#ff00ff]/10 transition-all text-xs text-center w-full shadow-[0_0_10px_rgba(255,0,255,0.3)]">
+                                    <i class="ri-external-link-line mr-2"></i> Read Paper
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- 3. Currently Learning Card -->
+                        <div class="glass-card p-8 h-full border-t-4 border-green-400 flex flex-col">
+                            <div class="flex items-center mb-6">
+                                <div class="w-12 h-12 flex items-center justify-center bg-green-400/10 rounded-full mr-4">
+                                    <i class="ri-book-open-line text-2xl text-green-400"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-orbitron text-xl text-green-400 uppercase">Currently Learning</h3>
+                                    <p class="text-gray-400 text-xs">Active Upskilling</p>
+                                </div>
+                            </div>
+                            <div class="space-y-4 flex-grow">
+                                <div class="bg-green-400/5 p-4 rounded border border-green-400/20">
+                                    <p class="text-gray-200 text-base leading-relaxed">
+                                        "Mastering <span class="text-green-400 font-bold">Large Language Model (LLM)</span> architectures, prompt engineering, and <span class="text-green-400 font-bold">RAG systems</span> for real-world AI applications."
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="pt-6 mt-auto flex items-center justify-center text-xs font-orbitron text-green-400/60 uppercase tracking-widest animate-pulse">
+                                <span class="mr-2 h-2 w-2 rounded-full bg-green-400"></span> Live Development
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Code & Logic Arena Section -->
+        <section id="code-arena" class="py-20 px-4 relative bg-[#060614]">
+            <div class="container mx-auto">
+                <h2 class="font-orbitron text-3xl md:text-4xl mb-16 text-center glow">
+                    <span class="text-gradient">Code & Logic Arena</span>
+                </h2>
+
+                <!-- Main Arena Container -->
+                <div class="glass-card p-8 md:p-10 mb-12 border border-primary/20 rounded-2xl shadow-[0_0_40px_rgba(0,243,255,0.1)]">
+                    <!-- Pill Badge -->
+                    <div class="flex justify-center mb-6">
+                        <div class="px-6 py-2 bg-primary/10 border border-primary/40 rounded-full inline-flex items-center backdrop-blur-md shadow-[0_0_15px_rgba(0,243,255,0.3)]">
+                            <i class="ri-code-s-slash-line text-primary mr-2"></i>
+                            <span class="font-orbitron text-xs md:text-sm text-primary font-bold tracking-wider">Solved 300+ DSA Problems</span>
+                        </div>
+                    </div>
+
+                    <!-- Profile Description -->
+                    <div class="text-center max-w-3xl mx-auto mb-10">
+                        <h3 class="font-orbitron text-2xl md:text-3xl text-white font-bold mb-4 tracking-tight">Competitive Programming Profile</h3>
+                        <p class="text-gray-300 text-sm md:text-base leading-relaxed">
+                            I'm passionate about algorithmic problem-solving and regularly participate in coding competitions to sharpen my skills and expand my knowledge of data structures and algorithms.
+                        </p>
+                    </div>
+
+                    <!-- 3 Cards Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Card 1: LeetCode -->
+                        <a href="https://leetcode.com/u/VigneshAadepu/" target="_blank" class="block group">
+                            <div class="glass-card p-6 h-full border border-primary/20 group-hover:border-primary group-hover:shadow-[0_0_20px_rgba(0,243,255,0.3)] transition-all duration-300 rounded-xl flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center mb-6">
+                                        <div class="w-10 h-10 flex items-center justify-center bg-primary/10 rounded-lg mr-3 group-hover:bg-primary/20 transition-colors">
+                                            <i class="ri-code-box-line text-2xl text-primary"></i>
+                                        </div>
+                                        <h4 class="font-orbitron text-xl text-white font-bold group-hover:text-primary transition-colors">LeetCode</h4>
+                                    </div>
+
+                                    <div class="space-y-3 font-orbitron text-sm">
+                                        <div class="flex justify-between items-center text-gray-300">
+                                            <span class="text-xs text-gray-400">Global Rank</span>
+                                            <span id="leetcode-rank" class="text-primary font-semibold">1,130,003</span>
+                                        </div>
+                                        <div class="flex justify-between items-center text-gray-300">
+                                            <span class="text-xs text-gray-400">Total Solved</span>
+                                            <span id="leetcode-total" class="text-primary font-bold text-base">147</span>
+                                        </div>
+                                        <div class="flex justify-between items-center text-gray-300">
+                                            <span class="text-xs text-gray-400">Rating</span>
+                                            <span class="text-primary font-semibold">Consistent</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mt-6 pt-4 border-t border-white/10 flex flex-wrap gap-1.5 justify-between">
+                                    <span class="text-[11px] bg-green-500/20 text-green-400 px-2.5 py-1 rounded-full font-orbitron font-semibold">Easy: <span id="leetcode-easy">42</span></span>
+                                    <span class="text-[11px] bg-yellow-500/20 text-yellow-400 px-2.5 py-1 rounded-full font-orbitron font-semibold">Medium: <span id="leetcode-medium">86</span></span>
+                                    <span class="text-[11px] bg-red-500/20 text-red-400 px-2.5 py-1 rounded-full font-orbitron font-semibold">Hard: <span id="leetcode-hard">19</span></span>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- Card 2: CodeChef -->
+                        <a href="https://www.codechef.com/users/vignesh_1112" target="_blank" class="block group">
+                            <div class="glass-card p-6 h-full border border-primary/20 group-hover:border-primary group-hover:shadow-[0_0_20px_rgba(0,243,255,0.3)] transition-all duration-300 rounded-xl flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center mb-6">
+                                        <div class="w-10 h-10 flex items-center justify-center bg-primary/10 rounded-lg mr-3 group-hover:bg-primary/20 transition-colors">
+                                            <i class="ri-terminal-box-line text-2xl text-primary"></i>
+                                        </div>
+                                        <h4 class="font-orbitron text-xl text-white font-bold group-hover:text-primary transition-colors">CodeChef</h4>
+                                    </div>
+
+                                    <div class="space-y-3 font-orbitron text-sm">
+                                        <div class="flex justify-between items-center text-gray-300">
+                                            <span class="text-xs text-gray-400">Level</span>
+                                            <span class="text-primary font-semibold">Active</span>
+                                        </div>
+                                        <div class="flex justify-between items-center text-gray-300">
+                                            <span class="text-xs text-gray-400">Current Rating</span>
+                                            <span id="codechef-rating" class="text-primary font-bold text-base">0</span>
+                                        </div>
+                                        <div class="flex justify-between items-center text-gray-300">
+                                            <span class="text-xs text-gray-400">Problems Solved</span>
+                                            <span class="text-primary font-semibold">3</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mt-6 pt-4 border-t border-white/10">
+                                    <div class="flex justify-between text-[11px] font-orbitron text-gray-400 mb-1">
+                                        <span>Max Rating Progress</span>
+                                        <span class="text-primary font-bold">0</span>
+                                    </div>
+                                    <div class="w-full bg-white/10 h-2 rounded-full overflow-hidden">
+                                        <div class="bg-gradient-to-r from-primary to-secondary h-full rounded-full w-[0%] shadow-[0_0_10px_rgba(0,243,255,0.5)]"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- Card 3: HackerEarth -->
+                        <a href="https://www.hackerearth.com/@vigneshaadepu/" target="_blank" class="block group">
+                            <div class="glass-card p-6 h-full border border-primary/20 group-hover:border-primary group-hover:shadow-[0_0_20px_rgba(0,243,255,0.3)] transition-all duration-300 rounded-xl flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center mb-6">
+                                        <div class="w-10 h-10 flex items-center justify-center bg-primary/10 rounded-lg mr-3 group-hover:bg-primary/20 transition-colors">
+                                            <i class="ri-braces-line text-2xl text-primary"></i>
+                                        </div>
+                                        <h4 class="font-orbitron text-xl text-white font-bold group-hover:text-primary transition-colors">HackerEarth</h4>
+                                    </div>
+
+                                    <div class="space-y-3 font-orbitron text-sm">
+                                        <div class="flex justify-between items-center text-gray-300">
+                                            <span class="text-xs text-gray-400">Basic Programming</span>
+                                            <span class="text-primary font-bold text-xs">Rank #21395</span>
+                                        </div>
+                                        <div class="flex justify-between items-center text-gray-300">
+                                            <span class="text-xs text-gray-400">Algorithms</span>
+                                            <span class="text-primary font-bold text-xs">Rank #99928</span>
+                                        </div>
+                                        <div class="flex justify-between items-center text-gray-300">
+                                            <span class="text-xs text-gray-400">Data Structure</span>
+                                            <span class="text-primary font-bold text-xs">Rank #152685</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mt-6 pt-4 border-t border-white/10">
+                                    <p class="text-[10px] text-gray-400 font-orbitron uppercase tracking-wider mb-2">Performance & Highlights</p>
+                                    <div class="flex flex-wrap gap-1.5">
+                                        <span class="text-[10px] bg-green-500/20 text-green-400 border border-green-500/30 px-2.5 py-1 rounded-full font-orbitron font-semibold shadow-[0_0_8px_rgba(34,197,94,0.2)]">
+                                            <i class="ri-award-fill mr-1"></i> Top 7% Basic Prog.
+                                        </span>
+                                        <span class="text-[10px] bg-yellow-500/20 text-yellow-400 border border-yellow-500/30 px-2.5 py-1 rounded-full font-orbitron font-semibold shadow-[0_0_8px_rgba(234,179,8,0.2)]">
+                                            <i class="ri-flashlight-fill mr-1"></i> 310 Points
+                                        </span>
+                                        <span class="text-[10px] bg-primary/20 text-primary border border-primary/30 px-2.5 py-1 rounded-full font-orbitron font-semibold shadow-[0_0_8px_rgba(0,243,255,0.2)]">
+                                            <i class="ri-medal-fill mr-1"></i> Active Solver
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Bottom Row: 2 Grid Columns -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Left: Featured Algorithm Solutions -->
+                    <div class="glass-card p-6 md:p-8 border border-primary/20 rounded-2xl">
+                        <h3 class="font-orbitron text-xl md:text-2xl text-primary mb-6 flex items-center">
+                            <i class="ri-cpu-line mr-3"></i> Featured Algorithm Solutions
+                        </h3>
+                        <div class="space-y-4">
+                            <!-- Algo 1 -->
+                            <div class="p-4 bg-white/5 rounded-xl border border-white/10 hover:border-primary/40 transition-colors">
+                                <div class="flex justify-between items-start mb-1">
+                                    <h4 class="font-orbitron text-base text-white font-bold">Dynamic Programming</h4>
+                                    <span class="text-[10px] bg-red-500/20 text-red-400 px-2 py-0.5 rounded-full font-orbitron font-semibold">Hard</span>
+                                </div>
+                                <p class="text-xs text-primary font-orbitron mb-1">Longest Increasing Subsequence Variants</p>
+                                <p class="text-xs text-gray-400">Optimized O(n log n) solution with binary search and segment trees</p>
+                            </div>
+
+                            <!-- Algo 2 -->
+                            <div class="p-4 bg-white/5 rounded-xl border border-white/10 hover:border-primary/40 transition-colors">
+                                <div class="flex justify-between items-start mb-1">
+                                    <h4 class="font-orbitron text-base text-white font-bold">Graph Algorithms</h4>
+                                    <span class="text-[10px] bg-red-500/20 text-red-400 px-2 py-0.5 rounded-full font-orbitron font-semibold">Hard</span>
+                                </div>
+                                <p class="text-xs text-primary font-orbitron mb-1">Network Flow & Bipartite Matching</p>
+                                <p class="text-xs text-gray-400">Implementation of Dinic's algorithm with optimization techniques</p>
+                            </div>
+
+                            <!-- Algo 3 -->
+                            <div class="p-4 bg-white/5 rounded-xl border border-white/10 hover:border-primary/40 transition-colors">
+                                <div class="flex justify-between items-start mb-1">
+                                    <h4 class="font-orbitron text-base text-white font-bold">Tree Algorithms</h4>
+                                    <span class="text-[10px] bg-yellow-500/20 text-yellow-400 px-2 py-0.5 rounded-full font-orbitron font-semibold">Medium</span>
+                                </div>
+                                <p class="text-xs text-primary font-orbitron mb-1">Lowest Common Ancestor</p>
+                                <p class="text-xs text-gray-400">Sparse Table approach with O(n log n) preprocessing and O(1) queries</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Contribution & Open Source -->
+                    <div class="glass-card p-6 md:p-8 border border-primary/20 rounded-2xl flex flex-col">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="font-orbitron text-xl md:text-2xl text-primary flex items-center">
+                                <i class="ri-git-branch-line mr-3"></i> Contribution & Open Source
+                            </h3>
+                            <a href="https://github.com/vigneshaadepu" target="_blank" class="text-xs font-orbitron text-primary hover:underline flex items-center">
+                                @vigneshaadepu <i class="ri-external-link-line ml-1"></i>
+                            </a>
+                        </div>
+
+                        <!-- Live GitHub Heatmap Graph -->
+                        <div class="p-4 bg-white/5 rounded-xl border border-white/10 mb-4 overflow-hidden">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-center">
+                                    <i class="ri-github-fill text-xl text-primary mr-2"></i>
+                                    <div>
+                                        <h4 class="font-orbitron text-sm text-white font-bold">GitHub Activity Chart</h4>
+                                        <p class="text-[10px] text-gray-400">Live contribution chart for @vigneshaadepu</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="w-full overflow-x-auto pt-2 pb-1">
+                                <img src="https://ghchart.rshah.org/39D353/vigneshaadepu" alt="Vignesh Aadepu GitHub Contributions" class="w-full min-w-[500px] h-auto filter drop-shadow-[0_0_10px_rgba(57,211,83,0.5)]">
+                            </div>
+                        </div>
+
+                        <!-- Live Open Source Repo Container -->
+                        <div id="github-repos-container" class="space-y-4 flex-grow flex flex-col justify-between">
+                            <!-- Repo 1: EduTrack -->
+                            <a href="https://github.com/vigneshaadepu/EduTrack" target="_blank" class="block group">
+                                <div class="p-4 bg-white/5 rounded-xl border border-white/10 group-hover:border-primary/40 transition-colors">
+                                    <div class="flex justify-between items-start mb-1">
+                                        <h4 class="font-orbitron text-sm text-white font-bold group-hover:text-primary transition-colors flex items-center">
+                                            <i class="ri-folder-code-line text-primary mr-2"></i> EduTrack
+                                        </h4>
+                                        <span class="text-[10px] bg-primary/20 text-primary px-2 py-0.5 rounded-full font-orbitron font-semibold">Python</span>
+                                    </div>
+                                    <p class="text-xs text-gray-400 mb-3">Automates Zoom attendance tracking with real-time webhooks and ML student name matching.</p>
+                                    <div class="flex gap-3 text-[10px] font-orbitron text-gray-300">
+                                        <span class="flex items-center"><i class="ri-star-line text-yellow-400 mr-1"></i> Stars: 0</span>
+                                        <span class="flex items-center"><i class="ri-git-fork-line text-primary mr-1"></i> Forks: 0</span>
+                                        <span class="flex items-center"><i class="ri-error-warning-line text-red-400 mr-1"></i> Issues: 0</span>
+                                    </div>
+                                </div>
+                            </a>
+
+                            <!-- Repo 2: Facepulse -->
+                            <a href="https://github.com/vigneshaadepu/Facepulse" target="_blank" class="block group">
+                                <div class="p-4 bg-white/5 rounded-xl border border-white/10 group-hover:border-primary/40 transition-colors">
+                                    <div class="flex justify-between items-start mb-1">
+                                        <h4 class="font-orbitron text-sm text-white font-bold group-hover:text-primary transition-colors flex items-center">
+                                            <i class="ri-folder-code-line text-primary mr-2"></i> Facepulse
+                                        </h4>
+                                        <span class="text-[10px] bg-primary/20 text-primary px-2 py-0.5 rounded-full font-orbitron font-semibold">Computer Vision</span>
+                                    </div>
+                                    <p class="text-xs text-gray-400 mb-3">Real-time computer vision facial recognition & attendance tracking system.</p>
+                                    <div class="flex gap-3 text-[10px] font-orbitron text-gray-300">
+                                        <span class="flex items-center"><i class="ri-star-line text-yellow-400 mr-1"></i> Stars: 0</span>
+                                        <span class="flex items-center"><i class="ri-git-fork-line text-primary mr-1"></i> Forks: 0</span>
+                                        <span class="flex items-center"><i class="ri-error-warning-line text-red-400 mr-1"></i> Issues: 0</span>
+                                    </div>
+                                </div>
+                            </a>
+
+                            <!-- Repo 3: Steganography -->
+                            <a href="https://github.com/vigneshaadepu/Steganography" target="_blank" class="block group">
+                                <div class="p-4 bg-white/5 rounded-xl border border-white/10 group-hover:border-primary/40 transition-colors">
+                                    <div class="flex justify-between items-start mb-1">
+                                        <h4 class="font-orbitron text-sm text-white font-bold group-hover:text-primary transition-colors flex items-center">
+                                            <i class="ri-folder-code-line text-primary mr-2"></i> Steganography
+                                        </h4>
+                                        <span class="text-[10px] bg-primary/20 text-primary px-2 py-0.5 rounded-full font-orbitron font-semibold">Security</span>
+                                    </div>
+                                    <p class="text-xs text-gray-400 mb-3">Secure image & text steganography web application for encrypted data hiding.</p>
+                                    <div class="flex gap-3 text-[10px] font-orbitron text-gray-300">
+                                        <span class="flex items-center"><i class="ri-star-line text-yellow-400 mr-1"></i> Stars: 0</span>
+                                        <span class="flex items-center"><i class="ri-git-fork-line text-primary mr-1"></i> Forks: 0</span>
+                                        <span class="flex items-center"><i class="ri-error-warning-line text-red-400 mr-1"></i> Issues: 0</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="achievements" class="py-20 px-4 relative bg-[#080818]">
+            <div class="container mx-auto">
+                <h2 class="font-orbitron text-3xl md:text-4xl mb-16 text-center glow">
+                    <span class="text-gradient">Leadership & Qualities</span>
+                <div class="carousel-container max-w-4xl mx-auto relative pt-6">
+                    <div class="carousel-controls flex justify-center items-center mb-8">
+                        <button id="prev-testimonial" aria-label="Previous testimonial"
+                            class="w-12 h-12 flex items-center justify-center border border-primary/30 rounded-full mr-4 hover:border-primary hover:bg-primary/10 transition-all bg-[#0A0A1F] z-10 shadow-sm active:scale-95">
+                            <i class="ri-arrow-left-s-line text-xl text-primary"></i>
+                        </button>
+                        <div id="testimonial-dots" class="flex space-x-2 mx-2"></div>
+                        <button id="next-testimonial" aria-label="Next testimonial"
+                            class="w-12 h-12 flex items-center justify-center border border-primary/30 rounded-full ml-4 hover:border-primary hover:bg-primary/10 transition-all bg-[#0A0A1F] z-10 shadow-sm active:scale-95">
+                            <i class="ri-arrow-right-s-line text-xl text-primary"></i>
+                        </button>
+                    </div>
+                    <div class="carousel-wrapper overflow-hidden py-6 -my-6">
+                        <div id="testimonials-carousel" class="flex transition-transform duration-500">
+                            <div class="testimonial-item w-full md:w-1/2 flex-shrink-0 px-3 md:px-4">
+                                <div class="glass-card p-6 h-full">
+                                    <div class="flex items-center mb-4">
+                                        <div
+                                            class="w-12 h-12 flex items-center justify-center mr-4 bg-primary/10 rounded-full flex-shrink-0 text-xl">
+                                            <i class="ri-team-line text-primary"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-orbitron text-lg text-primary">Team Leadership</h4>
+                                            <p class="text-xs text-gray-300">Hackathon Lead</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-lg italic text-gray-100">I led a team at A-Hacks 24Hr Hackathon, ALIET — directing the end-to-end development of Krishi AI to win 1st place among 30+ competing teams.</p>
+                                </div>
+                            </div>
+                            <div class="testimonial-item w-full md:w-1/2 flex-shrink-0 px-3 md:px-4">
+                                <div class="glass-card p-6 h-full">
+                                    <div class="flex items-center mb-4">
+                                        <div
+                                            class="w-12 h-12 flex items-center justify-center mr-4 bg-primary/10 rounded-full flex-shrink-0 text-xl">
+                                            <i class="ri-check-double-line text-primary"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-orbitron text-lg text-primary">End-to-End Dev</h4>
+                                            <p class="text-xs text-gray-300">Project Architect</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-lg italic text-gray-100">I have built 10+ real-world projects, including EcoTwin and Nutriscan AI, managing everything from system architecture to final deployment independently and in teams.</p>
+                                </div>
+                            </div>
+                            <div class="testimonial-item w-full md:w-1/2 flex-shrink-0 px-3 md:px-4">
+                                <div class="glass-card p-6 h-full">
+                                    <div class="flex items-center mb-4">
+                                        <div
+                                            class="w-12 h-12 flex items-center justify-center mr-4 bg-primary/10 rounded-full flex-shrink-0 text-xl">
+                                            <i class="ri-lightbulb-line text-primary"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-orbitron text-lg text-primary">Innovative Thinker</h4>
+                                            <p class="text-xs text-gray-300">Problem Solver</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-lg italic text-gray-100">I am passionate about solving complex problems through AI and secure system architectures, always striving for the most efficient and scalable solutions.</p>
+                                </div>
+                            </div>
+                            <div class="testimonial-item w-full md:w-1/2 flex-shrink-0 px-3 md:px-4">
+                                <div class="glass-card p-6 h-full">
+                                    <div class="flex items-center mb-4">
+                                        <div
+                                            class="w-12 h-12 flex items-center justify-center mr-4 bg-primary/10 rounded-full flex-shrink-0 text-xl">
+                                            <i class="ri-search-eye-line text-primary"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-orbitron text-lg text-primary">Research-Driven Builder</h4>
+                                            <p class="text-xs text-gray-300">Intellectual Rigor</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-lg italic text-gray-100">I take my work from initial project to academic validation. NutriScan AI's publication at ICACSIS-2026 demonstrates my ability to bridge the gap between engineering and research.</p>
+                                </div>
+                            </div>
+                            <div class="testimonial-item w-full md:w-1/2 flex-shrink-0 px-3 md:px-4">
+                                <div class="glass-card p-6 h-full">
+                                    <div class="flex items-center mb-4">
+                                        <div
+                                            class="w-12 h-12 flex items-center justify-center mr-4 bg-primary/10 rounded-full flex-shrink-0 text-xl">
+                                            <i class="ri-shape-line text-primary"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-orbitron text-lg text-primary">Cross-Domain Adaptability</h4>
+                                            <p class="text-xs text-gray-300">Technical Versatility</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-lg italic text-gray-100">I move fluidly across ML, Cloud/DevOps, and Full-Stack development. This versatility allows me to integrate quickly into any team and solve problems at any layer of the stack.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-20">
+                    <h3 class="font-orbitron text-2xl mb-8 text-center text-primary">Achievements & Certifications</h3>
+                    <div class="carousel-container max-w-4xl mx-auto relative pt-6">
+                        <div class="carousel-controls flex justify-center items-center mb-8">
+                            <button id="prev-achievement" aria-label="Previous achievement"
+                                class="w-12 h-12 flex items-center justify-center border border-primary/30 rounded-full mr-4 hover:border-primary hover:bg-primary/10 transition-all bg-[#0A0A1F] z-10 shadow-sm active:scale-95">
+                                <i class="ri-arrow-left-s-line text-xl text-primary"></i>
+                            </button>
+                            <div id="achievement-dots" class="flex space-x-2 mx-2"></div>
+                            <button id="next-achievement" aria-label="Next achievement"
+                                class="w-12 h-12 flex items-center justify-center border border-primary/30 rounded-full ml-4 hover:border-primary hover:bg-primary/10 transition-all bg-[#0A0A1F] z-10 shadow-sm active:scale-95">
+                                <i class="ri-arrow-right-s-line text-xl text-primary"></i>
+                            </button>
+                        </div>
+                        <div class="carousel-wrapper overflow-hidden py-6 -my-6">
+                            <div id="achievements-carousel" class="flex transition-transform duration-500">
+                                <!-- Achievement 1: Hackathon Winner -->
+                                <div class="achievement-item w-full md:w-1/2 flex-shrink-0 px-3 md:px-4">
+                                    <div class="glass-card p-6 text-center h-full">
+                                        <div
+                                            class="w-16 h-16 mx-auto mb-4 flex items-center justify-center bg-primary/10 rounded-full">
+                                            <i class="ri-award-line text-3xl text-primary"></i>
+                                        </div>
+                                        <h4 class="font-orbitron text-lg mb-2">Hackathon Winner</h4>
+                                        <p class="text-lg text-gray-200">A-Hacks, ALIET — built Krishi AI competing against 30+ teams</p>
+                                        <p class="text-base text-green-400 mt-1 font-bold">1st Place</p>
+                                    </div>
+                                </div>
+                                <!-- Achievement 2: Published Research -->
+                                <div class="achievement-item w-full md:w-1/2 flex-shrink-0 px-3 md:px-4">
+                                    <div class="glass-card p-6 text-center h-full">
+                                        <div
+                                            class="w-16 h-16 mx-auto mb-4 flex items-center justify-center bg-primary/10 rounded-full">
+                                            <i class="ri-article-line text-3xl text-primary"></i>
+                                        </div>
+                                        <h4 class="font-orbitron text-lg mb-2"><a
+                                                href="https://zenodo.org/records/19473946" target="_blank"
+                                                class="hover:text-primary transition-colors">Published Research</a></h4>
+                                        <p class="text-lg text-gray-200">ICACSIS-2026 International Conference</p>
+                                        <p class="text-base text-primary mt-1 font-bold">Malnutrition Detection — ML Paper</p>
+                                    </div>
+                                </div>
+                                <!-- Achievement 3: Innovathon -->
+                                <div class="achievement-item w-full md:w-1/2 flex-shrink-0 px-3 md:px-4">
+                                    <div class="glass-card p-6 text-center h-full">
+                                        <div
+                                            class="w-16 h-16 mx-auto mb-4 flex items-center justify-center bg-primary/10 rounded-full">
+                                            <i class="ri-trophy-line text-3xl text-primary"></i>
+                                        </div>
+                                        <h4 class="font-orbitron text-lg mb-2">Innovathon</h4>
+                                        <p class="text-lg text-gray-200">CSE Dept. Innovathon, ALIET — EcoTwin among ~75 teams (400+ students)</p>
+                                        <p class="text-base text-primary mt-1 font-bold">1st Prize</p>
+                                    </div>
+                                </div>
+                                <!-- Achievement 4: AWS Certified -->
+                                <div class="achievement-item w-full md:w-1/2 flex-shrink-0 px-3 md:px-4">
+                                    <div class="glass-card p-6 text-center h-full">
+                                        <div
+                                            class="w-16 h-16 mx-auto mb-4 flex items-center justify-center bg-primary/10 rounded-full">
+                                            <i class="ri-medal-line text-3xl text-primary"></i>
+                                        </div>
+                                        <h4 class="font-orbitron text-lg mb-2"><a href="https://drive.google.com/file/d/1NI7gUrRdt00Q13wjH8crKHFwKWOuXU83/view?usp=drive_link" target="_blank" class="hover:text-primary transition-colors">AWS Certified</a></h4>
+                                        <p class="text-lg text-gray-200">Cloud Computing — APSSDC, 2025</p>
+                                        <p class="text-base text-gray-400 mt-1 font-bold">Certified</p>
+                                    </div>
+                                </div>
+                                <!-- Achievement 5: NPTEL Certified -->
+                                <div class="achievement-item w-full md:w-1/2 flex-shrink-0 px-3 md:px-4">
+                                    <div class="glass-card p-6 text-center h-full">
+                                        <div
+                                            class="w-16 h-16 mx-auto mb-4 flex items-center justify-center bg-primary/10 rounded-full">
+                                            <i class="ri-vip-crown-line text-3xl text-primary"></i>
+                                        </div>
+                                        <h4 class="font-orbitron text-lg mb-2"><a href="https://drive.google.com/drive/folders/1X6sRqdC00V00i4Li-EYForKohONOdOZw?usp=drive_link" target="_blank" class="hover:text-primary transition-colors">NPTEL Certified</a></h4>
+                                        <p class="text-lg text-gray-200">Design Thinking, Python, HCI</p>
+                                        <p class="text-base text-gray-400 mt-1 font-bold">Certified</p>
+                                    </div>
+                                </div>            </div>
+                            </div>
+                    <div class="mt-12 text-center">
+                        <a href="certifications.html" class="btn-neon font-orbitron px-8 py-3 rounded-xl text-white border border-primary inline-flex items-center hover:bg-primary/10 transition-all font-bold text-sm shadow-[0_0_15px_rgba(0,243,255,0.3)]">
+                            <i class="ri-verified-badge-line mr-2 text-primary"></i> Explore All Certifications <i class="ri-arrow-right-line ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 px-4 relative bg-[#080818]">
+            <div class="container mx-auto text-center">
+                <h2 class="font-orbitron text-3xl md:text-4xl mb-8 glow">
+                    <span class="text-gradient">Ready to Work Together?</span>
+                </h2>
+                <p class="max-w-2xl mx-auto mb-12 text-gray-300">Let's create something extraordinary. Whether you have
+                    a specific project in mind or just want to explore possibilities, I'm here to bring your vision to
+                    life.</p>
+                <div class="mb-8 flex justify-center">
+                    <div class="px-4 py-2 bg-primary/10 border border-primary/30 rounded-full inline-flex items-center backdrop-blur-sm">
+                        <span class="w-2 h-2 bg-primary rounded-full mr-3 shadow-[0_0_8px_rgba(0,243,255,0.8)] animate-pulse"></span>
+                        <span class="font-orbitron text-[10px] md:text-xs text-gray-200 tracking-wider">
+                            Currently Seeking: <span class="text-primary font-bold">Software Engineering & AI-ML Internships</span>
+                        </span>
+                    </div>
+                </div>
+                <a href="#contact"
+                    class="btn-neon font-orbitron px-8 py-3 rounded-button text-white border border-primary inline-block hover:bg-primary/10 transition-all whitespace-nowrap">
+                    <i class="ri-mail-line mr-2"></i> Get in Touch
+                </a>
+                <div class="mt-16 relative">
+                    <div class="absolute inset-0 flex items-center">
+                        <div class="w-full border-t border-gray-800"></div>
+                    </div>
+                    <div class="relative flex justify-center">
+                        <div class="px-4 bg-[#080818]">
+                            <span class="font-orbitron text-sm text-gray-400">OR</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-16">
+                    <a href="https://drive.google.com/file/d/1-rxLKvu7Re7V_zvv6JfSbTzECLR9XU2M/view?usp=sharing"
+                        target="_blank" rel="noopener noreferrer"
+                        class="btn-neon font-orbitron px-8 py-3 rounded-button text-white border border-primary inline-flex items-center hover:bg-primary/10 transition-all whitespace-nowrap floating">
+                        <i class="ri-file-download-line mr-2"></i> Download Resume
+                    </a>
+                </div>
+            </div>
+        </section>
+        <section id="contact" class="py-20 px-4 relative">
+            <div class="container mx-auto">
+                <h2 class="font-orbitron text-3xl md:text-4xl mb-16 text-center glow">
+                    <span class="text-gradient">Contact Me</span>
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <div class="glass-card p-8">
+                        <h3 class="font-orbitron text-2xl mb-6 text-primary">Get In Touch</h3>
+                        <form id="contact-form" name="contact" method="POST">
+
+                            <div class="mb-6">
+                                <label for="name" class="block font-orbitron text-sm mb-2">Your Name</label>
+                                <input type="text" id="name" name="name"
+                                    class="w-full px-4 py-3 rounded border-none focus:ring-2 focus:ring-primary/50 bg-white/5"
+                                    required>
+                            </div>
+                            <div class="mb-6">
+                                <label for="email" class="block font-orbitron text-sm mb-2">Your Email</label>
+                                <input type="email" id="email" name="email"
+                                    class="w-full px-4 py-3 rounded border-none focus:ring-2 focus:ring-primary/50 bg-white/5"
+                                    required>
+                            </div>
+                            <div class="mb-6">
+                                <label for="subject" class="block font-orbitron text-sm mb-2">Subject</label>
+                                <input type="text" id="subject" name="subject"
+                                    class="w-full px-4 py-3 rounded border-none focus:ring-2 focus:ring-primary/50 bg-white/5"
+                                    required>
+                            </div>
+                            <div class="mb-6">
+                                <label for="message" class="block font-orbitron text-sm mb-2">Your Message</label>
+                                <textarea id="message" name="message" rows="5"
+                                    class="w-full px-4 py-3 rounded border-none focus:ring-2 focus:ring-primary/50 bg-white/5"
+                                    required></textarea>
+                            </div>
+                            <button type="submit" id="submit-btn"
+                                class="btn-neon font-orbitron px-8 py-3 rounded-button text-white border border-primary inline-block hover:bg-primary/10 transition-all whitespace-nowrap w-full">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                    <div>
+                        <div class="glass-card p-8 mb-8">
+                            <h3 class="font-orbitron text-2xl mb-6 text-primary">Contact Information</h3>
+                            <div class="space-y-6">
+                                <div class="flex items-start">
+                                    <div
+                                        class="w-10 h-10 flex items-center justify-center mr-4 bg-primary/10 rounded-full flex-shrink-0">
+                                        <i class="ri-mail-line text-xl text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-orbitron text-sm mb-1">Email</h4>
+                                        <a href="mailto:vigneshaadepu@gmail.com"
+                                            class="text-gray-300 hover:text-primary transition-colors">vigneshaadepu@gmail.com</a>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div
+                                        class="w-10 h-10 flex items-center justify-center mr-4 bg-primary/10 rounded-full flex-shrink-0">
+                                        <i class="ri-phone-line text-xl text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-orbitron text-sm mb-1">Phone</h4>
+                                        <p class="text-gray-300">+91 8639625706</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div
+                                        class="w-10 h-10 flex items-center justify-center mr-4 bg-primary/10 rounded-full flex-shrink-0">
+                                        <i class="ri-map-pin-line text-xl text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-orbitron text-sm mb-1">Location</h4>
+                                        <p class="text-gray-300">Mangalagiri, Andhra Pradesh, India</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div
+                                        class="w-10 h-10 flex items-center justify-center mr-4 bg-primary/10 rounded-full flex-shrink-0">
+                                        <i class="ri-time-line text-xl text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-orbitron text-sm mb-1">Working Hours</h4>
+                                        <p class="text-gray-300">Monday - Friday: 9am - 6pm IST</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="glass-card p-8">
+                            <h3 class="font-orbitron text-xl mb-6 text-primary">Connect With Me</h3>
+                            <div class="flex space-x-4">
+                                <a href="https://github.com/vigneshaadepu"
+                                    class="w-12 h-12 flex items-center justify-center border border-primary/30 rounded-full hover:border-primary transition-all hover:bg-primary/10">
+                                    <i class="ri-github-fill text-xl text-primary"></i>
+                                </a>
+                                <a href="https://linkedin.com/in/vigneshaadepu"
+                                    class="w-12 h-12 flex items-center justify-center border border-primary/30 rounded-full hover:border-primary transition-all hover:bg-primary/10">
+                                    <i class="ri-linkedin-fill text-xl text-primary"></i>
+                                </a>
+                                <a href="mailto:vigneshaadepu@gmail.com"
+                                    class="w-12 h-12 flex items-center justify-center border border-primary/30 rounded-full hover:border-primary transition-all hover:bg-primary/10">
+                                    <i class="ri-mail-line text-xl text-primary"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="py-12 px-4 bg-[#080818]">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+                <a href="#" class="text-2xl font-['Pacifico'] text-gradient mb-4 md:mb-0">Vignesh</a>
+                <nav class="flex flex-wrap justify-center gap-x-8 gap-y-4">
+                    <a href="#about" class="text-sm hover:text-primary transition-colors">About</a>
+                    <a href="#journey" class="text-sm hover:text-primary transition-colors">Journey</a>
+                    <a href="#skills" class="text-sm hover:text-primary transition-colors">Skills</a>
+                    <a href="#projects" class="text-sm hover:text-primary transition-colors">Projects</a>
+                    <a href="#achievements" class="text-sm hover:text-primary transition-colors">Achievements</a>
+                    <a href="#contact" class="text-sm hover:text-primary transition-colors">Contact</a>
+                </nav>
+            </div>
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-sm text-gray-400 mb-4 md:mb-0">&copy; 2026 Vignesh Aadepu. All rights reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-sm text-gray-400 hover:text-primary transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-sm text-gray-400 hover:text-primary transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script id="progress-bar-script">
+        document.addEventListener('DOMContentLoaded', function () {
+            const progressBar = document.getElementById('progress-bar');
+            window.addEventListener('scroll', () => {
+                const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+                const scrollHeight = document.documentElement.scrollHeight || document.body.scrollHeight;
+                const clientHeight = document.documentElement.clientHeight || window.innerHeight;
+                const scrollPercentage = (scrollTop / (scrollHeight - clientHeight)) * 100;
+                progressBar.style.width = scrollPercentage + '%';
+            });
+        });
+    </script>
+    <script id="navbar-script">
+        document.addEventListener('DOMContentLoaded', function () {
+            const navbar = document.getElementById('navbar');
+            const menuToggle = document.getElementById('menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('py-2');
+                    navbar.classList.remove('py-4');
+                } else {
+                    navbar.classList.add('py-4');
+                    navbar.classList.remove('py-2');
+                }
+            });
+            menuToggle.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            // Magnetic buttons
+            const magneticButtons = document.querySelectorAll('.magnetic-button');
+            magneticButtons.forEach(button => {
+                button.addEventListener('mousemove', (e) => {
+                    const rect = button.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    button.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+                });
+                button.addEventListener('mouseleave', () => {
+                    button.style.transform = 'translate(0, 0)';
+                });
+            });
+        });
+    </script>
+    <script id="typewriter-script">
+        document.addEventListener('DOMContentLoaded', function () {
+            const typewriterElement = document.getElementById('typewriter');
+            const titles = [
+                "Computer Science Engineer",
+                "AI & Web Developer",
+                "Cloud & DevOps Enthusiast",
+                "Problem Solver"
+            ];
+            let titleIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+            let typingSpeed = 100;
+            function type() {
+                const currentTitle = titles[titleIndex];
+                if (isDeleting) {
+                    typewriterElement.textContent = currentTitle.substring(0, charIndex - 1);
+                    charIndex--;
+                    typingSpeed = 50;
+                } else {
+                    typewriterElement.textContent = currentTitle.substring(0, charIndex + 1);
+                    charIndex++;
+                    typingSpeed = 100;
+                }
+                if (!isDeleting && charIndex === currentTitle.length) {
+                    isDeleting = true;
+                    typingSpeed = 1000; // Pause at the end
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    titleIndex = (titleIndex + 1) % titles.length;
+                    typingSpeed = 300; // Pause before typing next
+                }
+                setTimeout(type, typingSpeed);
+            }
+            type();
+        });
+    </script>
+    <script id="three-js-script">
+        document.addEventListener('DOMContentLoaded', function () {
+            // Canvas background
+            const canvasContainer = document.getElementById('canvas-container');
+            // Scene setup
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            canvasContainer.appendChild(renderer.domElement);
+            // Particles
+            const particlesGeometry = new THREE.BufferGeometry();
+            const particlesCount = 1500;
+            const posArray = new Float32Array(particlesCount * 3);
+            for (let i = 0; i < particlesCount * 3; i++) {
+                posArray[i] = (Math.random() - 0.5) * 10;
+            }
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            const particlesMaterial = new THREE.PointsMaterial({
+                size: 0.02,
+                color: 0x00F3FF,
+                transparent: true,
+                opacity: 0.8
+            });
+            const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+            scene.add(particlesMesh);
+            // Monogram
+            const monogramContainer = document.getElementById('monogram-container');
+            const monogramScene = new THREE.Scene();
+            const monogramCamera = new THREE.PerspectiveCamera(75, 1, 0.1, 1000);
+            const monogramRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            monogramRenderer.setSize(160, 160);
+            monogramRenderer.setPixelRatio(window.devicePixelRatio);
+            monogramContainer.appendChild(monogramRenderer.domElement);
+            // Create V monogram
+            const fontLoader = new THREE.FontLoader();
+            // Create a temporary text mesh while waiting for font to load
+            const tempGeometry = new THREE.BoxGeometry(1, 1, 1);
+            const tempMaterial = new THREE.MeshBasicMaterial({ color: 0x00F3FF });
+            const tempMesh = new THREE.Mesh(tempGeometry, tempMaterial);
+            tempMesh.visible = false;
+            monogramScene.add(tempMesh);
+            // Create a simple V shape with geometry
+            const vShape = new THREE.Group();
+            const leftLine = new THREE.Mesh(
+                new THREE.BoxGeometry(0.2, 2, 0.2),
+                new THREE.MeshBasicMaterial({ color: 0x00F3FF })
+            );
+            leftLine.position.set(-0.5, 0, 0);
+            leftLine.rotation.z = Math.PI / 8;
+            const rightLine = new THREE.Mesh(
+                new THREE.BoxGeometry(0.2, 2, 0.2),
+                new THREE.MeshBasicMaterial({ color: 0x9D00FF })
+            );
+            rightLine.position.set(0.5, 0, 0);
+            rightLine.rotation.z = -Math.PI / 8;
+            const bottomLine = new THREE.Mesh(
+                new THREE.BoxGeometry(0.8, 0.2, 0.2),
+                new THREE.MeshBasicMaterial({ color: 0x00F3FF })
+            );
+            bottomLine.position.set(0, -1, 0);
+            vShape.add(leftLine);
+            vShape.add(rightLine);
+            vShape.add(bottomLine); // Making it more like 'A' or styled monogram
+            monogramScene.add(vShape);
+            // Position camera
+            camera.position.z = 5;
+            monogramCamera.position.z = 3;
+            // Animation
+            function animate() {
+                requestAnimationFrame(animate);
+                particlesMesh.rotation.x += 0.0003;
+                particlesMesh.rotation.y += 0.0003;
+                vShape.rotation.y += 0.01;
+                renderer.render(scene, camera);
+                monogramRenderer.render(monogramScene, monogramCamera);
+            }
+            animate();
+            // Resize handler
+            window.addEventListener('resize', () => {
+                // Update main canvas
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+                // Monogram doesn't need resize as it has fixed dimensions
+            });
+            // Parallax effect
+            document.addEventListener('mousemove', (e) => {
+                const x = (e.clientX / window.innerWidth) - 0.5;
+                const y = (e.clientY / window.innerHeight) - 0.5;
+                particlesMesh.rotation.x += y * 0.01;
+                particlesMesh.rotation.y += x * 0.01;
+            });
+        });
+    </script>
+    <script id="cube-animation-script">
+        document.addEventListener('DOMContentLoaded', function () {
+            const cube = document.getElementById('cube');
+            const cubeContainer = document.getElementById('cube-container');
+            let rotationY = 0;
+            let rotationX = 0;
+            let isHovered = false;
+            let isDragging = false;
+            let previousMousePosition = { x: 0, y: 0 };
+
+            function animateCube() {
+                if (!isHovered && !isDragging) {
+                    rotationY += 0.015;
+                    rotationX += 0.005;
+                }
+                cube.style.transform = `rotateY(${rotationY}rad) rotateX(${rotationX}rad)`;
+                requestAnimationFrame(animateCube);
+            }
+
+            cubeContainer.addEventListener('mouseenter', () => {
+                isHovered = true;
+                if (!isDragging) cubeContainer.style.cursor = 'grab';
+            });
+
+            cubeContainer.addEventListener('mouseleave', () => {
+                isHovered = false;
+            });
+
+            cubeContainer.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                previousMousePosition = { x: e.clientX, y: e.clientY };
+                cubeContainer.style.cursor = 'grabbing';
+                // Prevent default text selection during drag
+                e.preventDefault();
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                if (isDragging) {
+                    const deltaMove = {
+                        x: e.clientX - previousMousePosition.x,
+                        y: e.clientY - previousMousePosition.y
+                    };
+                    // Modifying rotation based on drag movement
+                    rotationY += deltaMove.x * 0.01;
+                    rotationX -= deltaMove.y * 0.01;
+                    previousMousePosition = { x: e.clientX, y: e.clientY };
+                }
+            });
+
+            document.addEventListener('mouseup', () => {
+                if (isDragging) {
+                    isDragging = false;
+                    cubeContainer.style.cursor = isHovered ? 'grab' : 'default';
+                }
+            });
+
+            animateCube();
+        });
+    </script>
+    <script id="carousel-script">
+        document.addEventListener('DOMContentLoaded', function () {
+            // Function to setup carousel with exactly 2 cards per view (left & right)
+            function setupCarousel(carouselId, prevId, nextId, dotsId, itemClass) {
+                const carousel = document.getElementById(carouselId);
+                const prevButton = document.getElementById(prevId);
+                const nextButton = document.getElementById(nextId);
+                const dotsContainer = document.getElementById(dotsId);
+                if (!carousel || !prevButton || !nextButton) return;
+
+                const items = carousel.querySelectorAll('.' + itemClass);
+                if (items.length === 0) return;
+
+                let currentIndex = 0;
+
+                function getItemsPerView() {
+                    return window.innerWidth >= 768 ? 2 : 1;
+                }
+
+                function getMaxIndex() {
+                    const itemsPerView = getItemsPerView();
+                    return Math.max(0, items.length - itemsPerView);
+                }
+
+                function renderDots() {
+                    if (!dotsContainer) return;
+                    dotsContainer.innerHTML = '';
+                    const maxIdx = getMaxIndex();
+                    for (let i = 0; i <= maxIdx; i++) {
+                        const dot = document.createElement('button');
+                        dot.className = `h-2.5 rounded-full transition-all duration-300 ${i === currentIndex ? 'bg-primary w-8 shadow-[0_0_10px_rgba(0,243,255,0.8)]' : 'bg-white/20 hover:bg-white/50 w-2.5'}`;
+                        dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+                        dot.addEventListener('click', () => {
+                            currentIndex = i;
+                            updateCarousel();
+                        });
+                        dotsContainer.appendChild(dot);
+                    }
+                }
+
+                function updateCarousel() {
+                    const itemsPerView = getItemsPerView();
+                    const maxIdx = getMaxIndex();
+                    if (currentIndex > maxIdx) currentIndex = maxIdx;
+                    if (currentIndex < 0) currentIndex = 0;
+
+                    // Percentage shift: exactly 50% shift per step on desktop (2 cards per view)
+                    const percent = currentIndex * (100 / itemsPerView);
+                    carousel.style.transform = `translateX(-${percent}%)`;
+                    carousel.style.transition = 'transform 0.5s cubic-bezier(0.25, 1, 0.5, 1)';
+
+                    // Update dot indicators
+                    if (dotsContainer) {
+                        const dots = dotsContainer.children;
+                        for (let i = 0; i < dots.length; i++) {
+                            if (i === currentIndex) {
+                                dots[i].className = 'h-2.5 w-8 rounded-full bg-primary shadow-[0_0_10px_rgba(0,243,255,0.8)] transition-all duration-300';
+                            } else {
+                                dots[i].className = 'h-2.5 w-2.5 rounded-full bg-white/20 hover:bg-white/50 transition-all duration-300';
+                            }
+                        }
+                    }
+
+                    // Smooth card visual transitions (active visible cards full opacity & scale)
+                    items.forEach((item, index) => {
+                        const card = item.querySelector('.glass-card');
+                        if (card) {
+                            if (index >= currentIndex && index < currentIndex + itemsPerView) {
+                                card.style.opacity = '1';
+                                card.style.transform = 'scale(1)';
+                                card.style.filter = 'none';
+                            } else {
+                                card.style.opacity = '0.5';
+                                card.style.transform = 'scale(0.96)';
+                                card.style.filter = 'blur(0.5px)';
+                            }
+                            card.style.transition = 'all 0.5s cubic-bezier(0.25, 1, 0.5, 1)';
+                        }
+                    });
+                }
+
+                prevButton.addEventListener('click', () => {
+                    const maxIdx = getMaxIndex();
+                    if (currentIndex > 0) {
+                        currentIndex--;
+                    } else {
+                        currentIndex = maxIdx; // Loop around to last view
+                    }
+                    updateCarousel();
+                });
+
+                nextButton.addEventListener('click', () => {
+                    const maxIdx = getMaxIndex();
+                    if (currentIndex < maxIdx) {
+                        currentIndex++;
+                    } else {
+                        currentIndex = 0; // Loop around to first view
+                    }
+                    updateCarousel();
+                });
+
+                // Swipe gesture support for mobile and trackpads
+                let startX = 0;
+                let isDragging = false;
+
+                carousel.addEventListener('touchstart', (e) => {
+                    startX = e.touches[0].clientX;
+                    isDragging = true;
+                }, { passive: true });
+
+                carousel.addEventListener('touchend', (e) => {
+                    if (!isDragging) return;
+                    isDragging = false;
+                    const endX = e.changedTouches[0].clientX;
+                    const diffX = startX - endX;
+                    if (Math.abs(diffX) > 40) {
+                        if (diffX > 0) {
+                            nextButton.click();
+                        } else {
+                            prevButton.click();
+                        }
+                    }
+                }, { passive: true });
+
+                window.addEventListener('resize', () => {
+                    renderDots();
+                    updateCarousel();
+                });
+
+                renderDots();
+                updateCarousel();
+            }
+
+            // Setup both carousels with 2 cards per view
+            setupCarousel('testimonials-carousel', 'prev-testimonial', 'next-testimonial', 'testimonial-dots', 'testimonial-item');
+            setupCarousel('achievements-carousel', 'prev-achievement', 'next-achievement', 'achievement-dots', 'achievement-item');
+        });
+    </script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function () {
+            emailjs.init("0LABUhxRB9P_9CDm2");
+        })();
+    </script>
+    <script id="contact-form-script">
+        document.addEventListener('DOMContentLoaded', function () {
+            const contactForm = document.getElementById('contact-form');
+            const submitBtn = document.getElementById('submit-btn');
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                submitBtn.innerHTML = '<i class="ri-loader-4-line animate-spin mr-2"></i> Sending...';
+                submitBtn.disabled = true;
+
+                emailjs.sendForm('service_iuykkbf', 'template_qogyzd7', contactForm)
+                    .then(() => {
+                        submitBtn.innerHTML = '<i class="ri-check-line mr-2"></i> Message Sent!';
+                        submitBtn.classList.add('bg-primary/20');
+                        contactForm.reset();
+                    })
+                    .catch(error => {
+                        submitBtn.innerHTML = '<i class="ri-error-warning-line mr-2"></i> Error Sending';
+                    })
+                    .finally(() => {
+                        setTimeout(() => {
+                            submitBtn.innerHTML = 'Send Message';
+                            submitBtn.disabled = false;
+                            submitBtn.classList.remove('bg-primary/20');
+                        }, 3000);
+                    });
+            });
+        });
+    </script>
+    <script id="scroll-animation-script">
+        document.addEventListener('DOMContentLoaded', function () {
+            // Smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80, // Offset for navbar
+                            behavior: 'smooth'
+                        });
+                        // Close mobile menu if open
+                        const mobileMenu = document.getElementById('mobile-menu');
+                        if (!mobileMenu.classList.contains('hidden')) {
+                            mobileMenu.classList.add('hidden');
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+    <script id="project-flip-script">
+        document.addEventListener('DOMContentLoaded', function () {
+            const projectCards = document.querySelectorAll('.project-card');
+            projectCards.forEach(card => {
+                // Initialize flip state
+                card.dataset.flipped = "false";
+                card.addEventListener('click', function (e) {
+                    // Only flip if not clicking a link (Live Demo/GitHub)
+                    if (!e.target.closest('a')) {
+                        e.stopPropagation();
+                        const isFlipped = this.dataset.flipped === "true";
+                        this.dataset.flipped = isFlipped ? "false" : "true";
+                    }
+                });
+                // Add cursor pointer to indicate clickability
+                card.style.cursor = 'pointer';
+            });
+        });
+    </script>
+    <script id="view-more-projects-script">
+        document.addEventListener('DOMContentLoaded', function () {
+            const viewMoreBtn = document.getElementById('view-all-projects');
+            if (viewMoreBtn) {
+                let showingAll = false;
+                viewMoreBtn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const hiddenProjects = document.querySelectorAll('.project-card');
+                    
+                    if (!showingAll) {
+                        hiddenProjects.forEach((project) => {
+                            if (project.classList.contains('hidden-project')) {
+                                project.classList.remove('hidden-project');
+                            }
+                        });
+                        this.innerText = 'Show Less';
+                        showingAll = true;
+                    } else {
+                        // We want to hide projects from index 6 onwards (if we started with 6)
+                        const allProjects = document.querySelectorAll('.project-card');
+                        allProjects.forEach((project, index) => {
+                            if (index >= 6) {
+                                project.classList.add('hidden-project');
+                            }
+                        });
+                        this.innerText = 'View All Projects';
+                        showingAll = false;
+                        
+                        // Scroll back to projects section
+                        document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            }
+        });
+    </script>
+    <script id="counter-animation-script">
+        document.addEventListener('DOMContentLoaded', function () {
+            const counters = document.querySelectorAll('.counter');
+            
+            const animateCounter = (counter) => {
+                const target = parseFloat(counter.getAttribute('data-target'));
+                const isDecimal = counter.getAttribute('data-decimal') === 'true';
+                const duration = 2000; // 2 seconds
+                const frameRate = 60;
+                const totalFrames = (duration / 1000) * frameRate;
+                let currentFrame = 0;
+
+                const updateCount = () => {
+                    currentFrame++;
+                    const progress = currentFrame / totalFrames;
+                    const currentValue = target * progress;
+
+                    if (currentFrame < totalFrames) {
+                        if (isDecimal) {
+                            counter.innerText = currentValue.toFixed(1);
+                        } else {
+                            counter.innerText = Math.floor(currentValue);
+                        }
+                        requestAnimationFrame(updateCount);
+                    } else {
+                        counter.innerText = isDecimal ? target.toFixed(1) : target;
+                    }
+                };
+                
+                requestAnimationFrame(updateCount);
+            };
+
+            const observerOptions = {
+                threshold: 0.2
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounter(entry.target);
+                        observer.unobserve(entry.target);
+                    }
+            counters.forEach(counter => observer.observe(counter));
+        });
+    </script>
+
+    <script id="leetcode-fetch-script">
+        document.addEventListener('DOMContentLoaded', function () {
+            // Fetch live LeetCode stats for VigneshAadepu
+            fetch('https://alfa-leetcode-api.onrender.com/userProfile/VigneshAadepu')
+                .then(response => response.json())
+                .then(data => {
+                    if (data && data.totalSolved !== undefined) {
+                        if (document.getElementById('leetcode-rank') && data.ranking) {
+                            document.getElementById('leetcode-rank').innerText = Number(data.ranking).toLocaleString();
+                        }
+                        if (document.getElementById('leetcode-total')) {
+                            document.getElementById('leetcode-total').innerText = data.totalSolved;
+                        }
+                        if (document.getElementById('leetcode-easy') && data.easySolved !== undefined) {
+                            document.getElementById('leetcode-easy').innerText = data.easySolved;
+                        }
+                        if (document.getElementById('leetcode-medium') && data.mediumSolved !== undefined) {
+                            document.getElementById('leetcode-medium').innerText = data.mediumSolved;
+                        }
+                        if (document.getElementById('leetcode-hard') && data.hardSolved !== undefined) {
+                            document.getElementById('leetcode-hard').innerText = data.hardSolved;
+                        }
+                    }
+                })
+                .catch(err => {
+                    console.log('Using default LeetCode stats fallback');
+                });
+        });
+    </script>
+
+    <script id="github-fetch-script">
+        document.addEventListener('DOMContentLoaded', function () {
+            // Fetch live public repositories for vigneshaadepu from GitHub API
+            fetch('https://api.github.com/users/vigneshaadepu/repos?sort=updated&per_page=6')
+                .then(response => response.json())
+                .then(repos => {
+                    if (Array.isArray(repos) && repos.length > 0) {
+                        const container = document.getElementById('github-repos-container');
+                        if (!container) return;
+                        
+                        // Filter out forks and pick top 3 most recently updated
+                        const publicRepos = repos.filter(r => !r.fork).slice(0, 3);
+                        if (publicRepos.length === 0) return;
+
+                        let html = '';
+                        publicRepos.forEach(repo => {
+                            html += `
+                            <a href="${repo.html_url}" target="_blank" class="block group">
+                                <div class="p-4 bg-white/5 rounded-xl border border-white/10 group-hover:border-primary/40 transition-colors">
+                                    <div class="flex justify-between items-start mb-1">
+                                        <h4 class="font-orbitron text-sm text-white font-bold group-hover:text-primary transition-colors flex items-center">
+                                            <i class="ri-folder-code-line text-primary mr-2"></i> ${repo.name}
+                                        </h4>
+                                        <span class="text-[10px] bg-primary/20 text-primary px-2 py-0.5 rounded-full font-orbitron font-semibold">${repo.language || 'Project'}</span>
+                                    </div>
+                                    <p class="text-xs text-gray-400 mb-3">${repo.description || 'Public GitHub repository by @vigneshaadepu.'}</p>
+                                    <div class="flex gap-3 text-[10px] font-orbitron text-gray-300">
+                                        <span class="flex items-center"><i class="ri-star-line text-yellow-400 mr-1"></i> Stars: ${repo.stargazers_count}</span>
+                                        <span class="flex items-center"><i class="ri-git-fork-line text-primary mr-1"></i> Forks: ${repo.forks_count}</span>
+                                        <span class="flex items-center"><i class="ri-error-warning-line text-red-400 mr-1"></i> Issues: ${repo.open_issues_count}</span>
+                                    </div>
+                                </div>
+                            </a>
+                            `;
+                        });
+                        container.innerHTML = html;
+                    }
+                })
+                .catch(err => {
+                    console.log('Using default GitHub repos fallback');
+                });
+        });
+    </script>
+</body>
+
+</html>

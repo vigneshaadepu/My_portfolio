@@ -1,0 +1,122 @@
+[
+  {
+    "id": "cert-1",
+    "name": "AWS Cloud Computing – DevOps (Summer Online Internship Program – 2025)",
+    "issuingOrganization": "APSSDC (Government of Andhra Pradesh)",
+    "issueDate": "12 July 2025",
+    "description": "The AWS Cloud Computing – DevOps certification demonstrates proficiency in cloud computing fundamentals, AWS services, DevOps practices, and cloud-based application deployment. Successfully completed the 8-week Summer Online Internship Program conducted by APSSDC, gaining practical experience in AWS cloud technologies and DevOps workflows.",
+    "credentialId": "",
+    "credentialUrl": "https://drive.google.com/file/d/1siYtlkF2gZLo25-StiCgF2Zgs89kA4CK/view?usp=drive_link",
+    "image": "certifications/INTERN(AWS).png"
+  },
+  {
+    "id": "cert-2",
+    "name": "AWS Academy Graduate – AWS Academy Cloud Foundations",
+    "issuingOrganization": "AWS Academy (Amazon Web Services)",
+    "issueDate": "01 June 2025",
+    "description": "The AWS Academy Cloud Foundations certification demonstrates proficiency in fundamental cloud computing concepts, AWS core services, security, architecture, pricing, and cloud deployment models. Successfully completed the 20-hour AWS Academy Graduate program, gaining foundational knowledge of Amazon Web Services and cloud technologies.",
+    "credentialId": "",
+    "credentialUrl": "https://drive.google.com/file/d/1NI7gUrRdt00Q13wjH8crKHFwKWOuXU83/view?usp=sharing",
+    "image": "certifications/AWS_BASIC.png"
+  },
+  {
+    "id": "cert-3",
+    "name": "Certificate of Publication – Early Malnutrition Detection and Intervention Using Hybrid AI",
+    "issuingOrganization": "Journal of Computer and Electrical Sciences (JCES)",
+    "issueDate": "April 2026",
+    "description": "The Certificate of Publication recognizes the successful publication of the research paper titled \"Early Malnutrition Detection and Intervention Using Hybrid AI\" in the Journal of Computer and Electrical Sciences (JCES). The publication demonstrates contributions to AI-driven healthcare research, focusing on the early detection of malnutrition and intelligent intervention strategies using hybrid Artificial Intelligence techniques.",
+    "credentialId": "JCES Vol. 1, Issue 4",
+    "credentialUrl": "https://drive.google.com/file/d/14SqQdCvq_RvnBLW7Ersu7yUaLidAb6VB/view?usp=sharing",
+    "image": "certifications/JCES_Paper.png"
+  },
+  {
+    "id": "cert-4",
+    "name": "Startup Business Management Programme (AVISHKANDHRA Learning Course)",
+    "issuingOrganization": "Andhra Pradesh Innovation Society (APIS), Govt of AP",
+    "issueDate": "21 August 2025",
+    "description": "The Startup Business Management Programme certification demonstrates proficiency in startup fundamentals, entrepreneurship, business strategy, and innovation-driven problem-solving. Successfully completed the AVISHKANDHRA learning course and pledged to contribute as an innovator and changemaker for Andhra Pradesh under the One Family – One Entrepreneur initiative.",
+    "credentialId": "",
+    "credentialUrl": "https://drive.google.com/file/d/1ISLs-HtBx101xc6MefcL59v7y5EgJ9Et/view?usp=sharing",
+    "image": "certifications/RTIH.png"
+  },
+  {
+    "id": "cert-5",
+    "name": "Acquiring Data",
+    "issuingOrganization": "NASSCOM FutureSkills Prime",
+    "issueDate": "02 July 2026",
+    "description": "The Acquiring Data certification demonstrates proficiency in gathering, processing, and managing data for analytical purposes. Achieved a score of 87/100 marks in the NASSCOM FutureSkills Prime certification assessment.",
+    "credentialId": "Score: 87/100",
+    "credentialUrl": "https://drive.google.com/file/d/1KzEP16d7iAdxC4ytemal2YxCbcDVJ_iZ/view?usp=sharing",
+    "image": "certifications/Acquiring_data.png"
+  },
+  {
+    "id": "cert-6",
+    "name": "Generative AI by Google Cloud",
+    "issuingOrganization": "L4G in collaboration with Google Skills Platform",
+    "issueDate": "March 2026",
+    "description": "The Generative AI by Google Cloud certification demonstrates proficiency in Generative AI concepts, Google Cloud AI technologies, and practical AI applications through Beginner, Advanced, and Generative AI Leader (GAIL) learning pathways. Successfully completed the 45-hour course with 22 Google Skill Badges on the Google Skills platform.",
+    "credentialId": "22 Google Skill Badges",
+    "credentialUrl": "https://drive.google.com/file/d/1zNslV6-6DuHfLUu0akhkM7QbsQ1gumVa/view?usp=sharing",
+    "image": "certifications/Genai_google.png"
+  },
+  {
+    "id": "cert-7",
+    "name": "Design Thinking",
+    "issuingOrganization": "Infosys Springboard (Infosys Limited)",
+    "issueDate": "02 January 2025",
+    "description": "The Design Thinking certification demonstrates proficiency in human-centered problem-solving methodologies, including ideation, prototyping, and innovative solution development. Successfully completed the course offered through Infosys Springboard to develop creative and user-focused design approaches.",
+    "credentialId": "",
+    "credentialUrl": "https://drive.google.com/file/d/17YEjtKhYDL1Sba1QZm0FoI0TgjMS7ddH/view?usp=sharing",
+    "image": "certifications/Infosys(DTI).png"
+  },
+  {
+    "id": "cert-8",
+    "name": "Artificial Intelligence Fundamentals",
+    "issuingOrganization": "IBM SkillsBuild (IBM)",
+    "issueDate": "18 September 2025",
+    "description": "The Artificial Intelligence Fundamentals certification demonstrates proficiency in core AI concepts, including machine learning fundamentals, data-driven decision-making, and responsible AI principles. Successfully completed the IBM SkillsBuild course to develop foundational knowledge of Artificial Intelligence and its real-world applications.",
+    "credentialId": "",
+    "credentialUrl": "https://drive.google.com/file/d/1gVA-4208LMg_4iligCWCktOSW3oJuGI1/view?usp=sharing",
+    "image": "certifications/AI_IBM.png"
+  },
+  {
+    "id": "cert-9",
+    "name": "Design Thinking – A Primer",
+    "issuingOrganization": "NPTEL (SWAYAM), Government of India",
+    "issueDate": "Jan–Feb 2025",
+    "description": "The Design Thinking – A Primer certification demonstrates proficiency in human-centered problem-solving, creative ideation, prototyping, and innovation-driven solution design. Successfully completed the NPTEL certification course with an Elite score of 72%, including 22.5/25 in Online Assignments and 49.22/75 in the Proctored Examination.",
+    "credentialId": "Elite Score: 72%",
+    "credentialUrl": "https://drive.google.com/file/d/1iNcj19Xn2KKD9D5klalcQlrSwk04fDBT/view?usp=sharing",
+    "image": "certifications/NPTEL_DTI.png"
+  },
+  {
+    "id": "cert-10",
+    "name": "Design & Implementation of Human-Computer Interfaces",
+    "issuingOrganization": "NPTEL (SWAYAM), Government of India",
+    "issueDate": "Jul–Oct 2025",
+    "description": "The Design & Implementation of Human-Computer Interfaces certification demonstrates proficiency in user-centered interface design, usability principles, interaction techniques, and the implementation of effective human-computer interaction systems. Successfully completed the NPTEL certification course with an Elite score of 64%, including 23.75/25 in Online Assignments and 40.56/75 in the Proctored Examination.",
+    "credentialId": "Elite Score: 64%",
+    "credentialUrl": "https://drive.google.com/file/d/1c72qU9iHf_yiuoA1wsy6QpJ9hKGG6RKA/view?usp=drive_link",
+    "image": "certifications/NPTEL_HCI.png"
+  },
+  {
+    "id": "cert-11",
+    "name": "The Joy of Computing Using Python",
+    "issuingOrganization": "NPTEL (SWAYAM), Government of India",
+    "issueDate": "Jul–Oct 2024",
+    "description": "The The Joy of Computing Using Python certification demonstrates proficiency in Python programming, computational thinking, problem-solving techniques, and algorithmic concepts through practical applications. Successfully completed the NPTEL certification course with a consolidated score of 51%, including 14.53/25 in Online Assignments and 36/75 in the Proctored Examination.",
+    "credentialId": "Score: 51%",
+    "credentialUrl": "https://drive.google.com/file/d/1HL3KaSOAnjWBYMjXuJ4ZAXYrPj_poRbC/view?usp=drive_link",
+    "image": "certifications/NPTEL_Python.png"
+  },
+  {
+    "id": "cert-12",
+    "name": "Prompt Engineering for Everyone",
+    "issuingOrganization": "Cognitive Class (IBM Developer Skills Network)",
+    "issueDate": "11 May 2026",
+    "description": "The Prompt Engineering for Everyone certification demonstrates proficiency in designing effective prompts for AI systems, understanding prompt engineering techniques, and optimizing interactions with generative AI models. Successfully completed the course offered by Cognitive Class, powered by IBM Developer Skills Network, to develop practical skills in AI-driven problem-solving and prompt design.",
+    "credentialId": "",
+    "credentialUrl": "https://drive.google.com/file/d/1WL8I8Xtz_roOd6pQBWHUFI3BoaSASlmt/view?usp=sharing",
+    "image": "certifications/Prompt_IBM.png"
+  }
+]

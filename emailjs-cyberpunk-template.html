@@ -1,0 +1,53 @@
+<div style="font-family: 'Inter', system-ui, sans-serif; background-color: #050510; padding: 40px 20px; color: #ffffff;">
+  <div style="max-width: 600px; margin: 0 auto; background: #0A0A1F; border: 1px solid rgba(0, 243, 255, 0.5); border-radius: 12px; overflow: hidden; box-shadow: 0 0 30px rgba(157, 0, 255, 0.3);">
+    
+    <!-- Neon Gradient Header -->
+    <div style="background: linear-gradient(90deg, #00F3FF, #9D00FF); padding: 30px; text-align: center;">
+      <h1 style="margin: 0; color: #050510; font-family: 'Orbitron', system-ui, sans-serif; font-size: 26px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;">
+        Incoming Transmission
+      </h1>
+      <p style="margin: 10px 0 0 0; color: #050510; font-weight: 700; font-size: 14px; text-transform: uppercase;">Portfolio Contact Network</p>
+    </div>
+
+    <!-- Payload Details -->
+    <div style="padding: 40px 30px;">
+      
+      <p style="color: #00F3FF; font-weight: bold; font-family: 'Orbitron', sans-serif; font-size: 18px; margin-top: 0; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid rgba(0, 243, 255, 0.3); padding-bottom: 10px;">
+        Sender Identity //:
+      </p>
+      
+      <table width="100%" cellpadding="0" cellspacing="0" style="margin: 20px 0 40px 0; background: #111126; border-radius: 8px; border-left: 4px solid #9D00FF;">
+        <tr>
+          <td style="padding: 15px; border-bottom: 1px solid rgba(255,255,255,0.05); color: #9D00FF; font-weight: bold; width: 100px;">NAME</td>
+          <td style="padding: 15px; border-bottom: 1px solid rgba(255,255,255,0.05); color: #ffffff; font-size: 16px;">{{name}}</td>
+        </tr>
+        <tr>
+          <td style="padding: 15px; border-bottom: 1px solid rgba(255,255,255,0.05); color: #9D00FF; font-weight: bold;">EMAIL</td>
+          <td style="padding: 15px; border-bottom: 1px solid rgba(255,255,255,0.05);">
+            <a href="mailto:{{email}}" style="color: #00F3FF; text-decoration: none; font-weight: bold; font-size: 16px;">{{email}}</a>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding: 15px; color: #9D00FF; font-weight: bold;">SUBJECT</td>
+          <td style="padding: 15px; color: #ffffff; font-weight: bold; font-size: 16px;">{{subject}}</td>
+        </tr>
+      </table>
+
+      <p style="color: #00F3FF; font-weight: bold; font-family: 'Orbitron', sans-serif; font-size: 18px; margin-top: 0; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid rgba(0, 243, 255, 0.3); padding-bottom: 10px;">
+        Decrypted Message //:
+      </p>
+      
+      <div style="background: #111126; border-left: 3px solid #00F3FF; margin-top: 20px; padding: 25px; border-radius: 4px; color: #e0e0e0; line-height: 1.8; font-size: 16px; white-space: pre-wrap;">{{message}}</div>
+      
+    </div>
+
+    <!-- Action / Status -->
+    <div style="text-align: center; padding: 30px; background: rgba(0, 0, 0, 0.6); border-top: 1px solid rgba(0, 243, 255, 0.2);">
+      <a href="mailto:{{email}}" style="display: inline-block; background: linear-gradient(90deg, #00F3FF, #9D00FF); color: #050510; padding: 12px 30px; text-decoration: none; font-weight: 800; border-radius: 30px; font-family: 'Orbitron', sans-serif; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px;">
+        Initialize Reply
+      </a>
+      <p style="margin: 0; font-family: 'Orbitron', sans-serif; color: #9D00FF; font-size: 12px; letter-spacing: 2px;">SYSTEM STATUS: ONLINE</p>
+    </div>
+    
+  </div>
+</div>

@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certifications | Vignesh Aadepu</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+    <!-- Remix Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#00F3FF',
+                        secondary: '#9D00FF',
+                        darkBg: '#0A0A1F',
+                    },
+                    fontFamily: {
+                        orbitron: ['Orbitron', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0A0A1F;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .glow {
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.5), 0 0 20px rgba(0, 243, 255, 0.3);
+        }
+
+        .glass-card {
+            background: rgba(10, 10, 31, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #00F3FF 0%, #9D00FF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-neon {
+            background: linear-gradient(135deg, rgba(0, 243, 255, 0.15) 0%, rgba(157, 0, 255, 0.15) 100%);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .btn-neon:hover {
+            box-shadow: 0 0 25px rgba(0, 243, 255, 0.6);
+            border-color: #00F3FF;
+            transform: translateY(-1px);
+        }
+
+        /* Slide Progress Bar Animation */
+        @keyframes progress {
+            from { width: 0%; }
+            to { width: 100%; }
+        }
+
+        .animate-progress {
+            animation: progress 10s linear infinite;
+        }
+
+        .paused {
+            animation-play-state: paused !important;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col justify-between relative bg-[#080818]">
+
+    <!-- Header Navigation -->
+    <header class="fixed top-0 left-0 w-full z-40 bg-[#0A0A1F]/80 backdrop-blur-md border-b border-white/10">
+        <div class="container mx-auto px-6 py-4 flex items-center justify-between">
+            <!-- Left: Logo & Name (Navigates Back to Portfolio Home) -->
+            <a href="index.html" class="flex items-center space-x-3 group" title="Return to Portfolio Home">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-r from-primary to-secondary p-0.5 shadow-[0_0_15px_rgba(0,243,255,0.4)]">
+                    <div class="w-full h-full bg-[#0A0A1F] rounded-[7px] flex items-center justify-center">
+                        <span class="font-orbitron font-bold text-lg text-primary">VA</span>
+                    </div>
+                </div>
+                <span class="font-orbitron font-bold text-lg text-white group-hover:text-primary transition-colors">Vignesh Aadepu</span>
+            </a>
+
+            <!-- Center: Header Title -->
+            <h1 class="font-orbitron text-lg md:text-2xl font-extrabold glow tracking-wide text-center">
+                <span class="text-gradient">Professional Certifications</span>
+            </h1>
+
+            <!-- Right: Balance Spacer -->
+            <div class="w-10 md:w-36 hidden sm:block"></div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="pt-24 pb-16 px-4 flex-grow container mx-auto flex flex-col justify-center items-center">
+        <div class="w-full max-w-4xl relative">
+
+            <!-- Slideshow Card Frame -->
+            <div class="glass-card rounded-2xl p-6 md:p-8 relative border border-primary/30 shadow-[0_0_40px_rgba(0,243,255,0.15)] transition-all duration-500">
+                
+                <!-- Left Slide Control Button -->
+                <button id="prev-slide" aria-label="Previous Certificate" class="absolute -left-4 md:-left-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-[#0A0A1F] border border-primary/40 text-primary flex items-center justify-center z-30 hover:bg-primary/20 hover:border-primary transition-all shadow-[0_0_20px_rgba(0,243,255,0.4)] active:scale-95">
+                    <i class="ri-arrow-left-s-line text-2xl"></i>
+                </button>
+
+                <!-- Right Slide Control Button -->
+                <button id="next-slide" aria-label="Next Certificate" class="absolute -right-4 md:-right-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-[#0A0A1F] border border-primary/40 text-primary flex items-center justify-center z-30 hover:bg-primary/20 hover:border-primary transition-all shadow-[0_0_20px_rgba(0,243,255,0.4)] active:scale-95">
+                    <i class="ri-arrow-right-s-line text-2xl"></i>
+                </button>
+
+                <!-- Slide Container -->
+                <div id="slide-content" class="transition-opacity duration-300">
+                    <!-- Certificate Image Container (Click to Zoom) -->
+                    <div id="cert-image-frame" class="relative group cursor-pointer rounded-xl overflow-hidden mb-5 border border-white/10 bg-black/60 flex items-center justify-center aspect-[16/9] w-full max-h-[420px]">
+                        <img id="cert-img" src="" alt="Certificate Preview" class="w-full h-full object-contain group-hover:scale-[1.01] transition-transform duration-300">
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="btn-neon font-orbitron px-5 py-2 rounded-xl text-white border border-primary text-xs font-bold inline-flex items-center shadow-[0_0_20px_rgba(0,243,255,0.6)]">
+                                <i class="ri-zoom-in-line mr-2 text-primary text-base"></i> Click to Zoom Certificate
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Certificate Metadata Below Image -->
+                    <div class="space-y-4">
+                        <!-- Name (Certificate Title) -->
+                        <h2 id="cert-name" class="font-orbitron text-xl md:text-2xl font-bold text-white leading-tight">
+                            Certificate Title
+                        </h2>
+
+                        <!-- Issuing Org, Issue Date & Cred Button Row -->
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-white/10">
+                            <div class="flex items-center space-x-3">
+                                <!-- Issuing Organization -->
+                                <span id="cert-org" class="px-3.5 py-1 bg-primary/10 border border-primary/30 text-primary rounded-full font-orbitron text-xs font-bold">
+                                    Organization
+                                </span>
+                                <!-- Issue Date -->
+                                <span class="text-xs text-gray-300 font-orbitron flex items-center">
+                                    <i class="ri-calendar-line mr-1.5 text-primary"></i> <span id="cert-date">Date</span>
+                                </span>
+                            </div>
+
+                            <!-- Dedicated Cred Button beside Issue Date -->
+                            <a id="cert-cred-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-neon font-orbitron px-5 py-2 rounded-xl text-white border border-primary text-xs font-bold inline-flex items-center">
+                                <i class="ri-shield-check-line mr-1.5 text-primary"></i> Cred
+                            </a>
+                        </div>
+
+                        <!-- Description Below All of Them -->
+                        <div class="pt-3 border-t border-white/10">
+                            <h4 class="text-xs font-orbitron text-gray-400 uppercase tracking-wider mb-1">Description</h4>
+                            <p id="cert-desc" class="text-gray-300 text-sm md:text-base leading-relaxed">
+                                Certificate description details.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide Indicators / Dots & Status -->
+            <div class="flex items-center justify-between mt-6 px-2">
+                <div id="slide-dots" class="flex items-center space-x-2"></div>
+                <div class="font-orbitron text-xs text-gray-400">
+                    <span id="current-slide-num">1</span> / <span id="total-slide-num">3</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Certificate Nearer View / Zoom Pop-up Modal -->
+    <div id="zoom-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/90 backdrop-blur-md p-4 transition-opacity duration-300">
+        <div class="relative max-w-5xl w-full max-h-[90vh] flex flex-col items-center justify-center">
+            <!-- Close Modal Button -->
+            <button id="close-zoom-modal" class="absolute -top-12 right-0 md:-right-4 w-10 h-10 rounded-full bg-white/20 hover:bg-primary/30 text-white flex items-center justify-center transition-colors z-50 border border-white/20">
+                <i class="ri-close-line text-2xl"></i>
+            </button>
+
+            <!-- Modal Zoomed Image Container -->
+            <div class="glass-card p-3 rounded-2xl border border-primary/40 shadow-[0_0_50px_rgba(0,243,255,0.4)] overflow-hidden max-h-[85vh] flex items-center justify-center">
+                <img id="modal-zoom-img" src="" alt="Near View Certificate" class="max-w-full max-h-[80vh] object-contain rounded-xl">
+            </div>
+            
+            <p class="text-xs font-orbitron text-gray-400 mt-3 text-center">
+                <i class="ri-information-line text-primary mr-1"></i> Slideshow paused. Click anywhere outside or the X button to resume automatic slideshow.
+            </p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 py-6 bg-[#060614]">
+        <div class="container mx-auto px-6 text-center">
+            <p class="font-orbitron text-xs text-gray-400">
+                © 2026 <span class="text-primary">Vignesh Aadepu</span>. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Slideshow & Modal Controller Script -->
+    <script>
+        let certificates = [];
+        let currentIndex = 0;
+        let slideTimer = null;
+        let progressTimer = null;
+        const SLIDE_DURATION = 10000; // 10 seconds
+
+        document.addEventListener('DOMContentLoaded', function () {
+            fetchCertificatesData();
+
+            // Next & Prev controls
+            document.getElementById('prev-slide').addEventListener('click', function () {
+                prevSlide();
+                resetTimer();
+            });
+
+            document.getElementById('next-slide').addEventListener('click', function () {
+                nextSlide();
+                resetTimer();
+            });
+
+            // Click certificate frame for Zoom Modal
+            document.getElementById('cert-image-frame').addEventListener('click', openZoomModal);
+
+            // Close modal controls
+            document.getElementById('close-zoom-modal').addEventListener('click', closeZoomModal);
+            document.getElementById('zoom-modal').addEventListener('click', function (e) {
+                if (e.target === this) {
+                    closeZoomModal();
+                }
+            });
+
+            // Keyboard Escape key to close modal
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    closeZoomModal();
+                }
+            });
+        });
+
+        // Built-in certificates data fallback for local file:// protocol browsing
+        const DEFAULT_CERTIFICATES = [
+          {
+            "id": "cert-1",
+            "name": "AWS Cloud Computing – DevOps (Summer Online Internship Program – 2025)",
+            "issuingOrganization": "APSSDC (Government of Andhra Pradesh)",
+            "issueDate": "12 July 2025",
+            "description": "The AWS Cloud Computing – DevOps certification demonstrates proficiency in cloud computing fundamentals, AWS services, DevOps practices, and cloud-based application deployment. Successfully completed the 8-week Summer Online Internship Program conducted by APSSDC, gaining practical experience in AWS cloud technologies and DevOps workflows.",
+            "credentialId": "",
+            "credentialUrl": "https://drive.google.com/file/d/1siYtlkF2gZLo25-StiCgF2Zgs89kA4CK/view?usp=drive_link",
+            "image": "certifications/INTERN(AWS).png"
+          },
+          {
+            "id": "cert-2",
+            "name": "AWS Academy Graduate – AWS Academy Cloud Foundations",
+            "issuingOrganization": "AWS Academy (Amazon Web Services)",
+            "issueDate": "01 June 2025",
+            "description": "The AWS Academy Cloud Foundations certification demonstrates proficiency in fundamental cloud computing concepts, AWS core services, security, architecture, pricing, and cloud deployment models. Successfully completed the 20-hour AWS Academy Graduate program, gaining foundational knowledge of Amazon Web Services and cloud technologies.",
+            "credentialId": "",
+            "credentialUrl": "https://drive.google.com/file/d/1NI7gUrRdt00Q13wjH8crKHFwKWOuXU83/view?usp=sharing",
+            "image": "certifications/AWS_BASIC.png"
+          },
+          {
+            "id": "cert-3",
+            "name": "Certificate of Publication – Early Malnutrition Detection and Intervention Using Hybrid AI",
+            "issuingOrganization": "Journal of Computer and Electrical Sciences (JCES)",
+            "issueDate": "April 2026",
+            "description": "The Certificate of Publication recognizes the successful publication of the research paper titled \"Early Malnutrition Detection and Intervention Using Hybrid AI\" in the Journal of Computer and Electrical Sciences (JCES). The publication demonstrates contributions to AI-driven healthcare research, focusing on the early detection of malnutrition and intelligent intervention strategies using hybrid Artificial Intelligence techniques.",
+            "credentialId": "JCES Vol. 1, Issue 4",
+            "credentialUrl": "https://drive.google.com/file/d/14SqQdCvq_RvnBLW7Ersu7yUaLidAb6VB/view?usp=sharing",
+            "image": "certifications/JCES_Paper.png"
+          },
+          {
+            "id": "cert-4",
+            "name": "Startup Business Management Programme (AVISHKANDHRA Learning Course)",
+            "issuingOrganization": "Andhra Pradesh Innovation Society (APIS), Govt of AP",
+            "issueDate": "21 August 2025",
+            "description": "The Startup Business Management Programme certification demonstrates proficiency in startup fundamentals, entrepreneurship, business strategy, and innovation-driven problem-solving. Successfully completed the AVISHKANDHRA learning course and pledged to contribute as an innovator and changemaker for Andhra Pradesh under the One Family – One Entrepreneur initiative.",
+            "credentialId": "",
+            "credentialUrl": "https://drive.google.com/file/d/1ISLs-HtBx101xc6MefcL59v7y5EgJ9Et/view?usp=sharing",
+            "image": "certifications/RTIH.png"
+          },
+          {
+            "id": "cert-5",
+            "name": "Acquiring Data",
+            "issuingOrganization": "NASSCOM FutureSkills Prime",
+            "issueDate": "02 July 2026",
+            "description": "The Acquiring Data certification demonstrates proficiency in gathering, processing, and managing data for analytical purposes. Achieved a score of 87/100 marks in the NASSCOM FutureSkills Prime certification assessment.",
+            "credentialId": "Score: 87/100",
+            "credentialUrl": "https://drive.google.com/file/d/1KzEP16d7iAdxC4ytemal2YxCbcDVJ_iZ/view?usp=sharing",
+            "image": "certifications/Acquiring_data.png"
+          },
+          {
+            "id": "cert-6",
+            "name": "Generative AI by Google Cloud",
+            "issuingOrganization": "L4G in collaboration with Google Skills Platform",
+            "issueDate": "March 2026",
+            "description": "The Generative AI by Google Cloud certification demonstrates proficiency in Generative AI concepts, Google Cloud AI technologies, and practical AI applications through Beginner, Advanced, and Generative AI Leader (GAIL) learning pathways. Successfully completed the 45-hour course with 22 Google Skill Badges on the Google Skills platform.",
+            "credentialId": "22 Google Skill Badges",
+            "credentialUrl": "https://drive.google.com/file/d/1zNslV6-6DuHfLUu0akhkM7QbsQ1gumVa/view?usp=sharing",
+            "image": "certifications/Genai_google.png"
+          },
+          {
+            "id": "cert-7",
+            "name": "Design Thinking",
+            "issuingOrganization": "Infosys Springboard (Infosys Limited)",
+            "issueDate": "02 January 2025",
+            "description": "The Design Thinking certification demonstrates proficiency in human-centered problem-solving methodologies, including ideation, prototyping, and innovative solution development. Successfully completed the course offered through Infosys Springboard to develop creative and user-focused design approaches.",
+            "credentialId": "",
+            "credentialUrl": "https://drive.google.com/file/d/17YEjtKhYDL1Sba1QZm0FoI0TgjMS7ddH/view?usp=sharing",
+            "image": "certifications/Infosys(DTI).png"
+          },
+          {
+            "id": "cert-8",
+            "name": "Artificial Intelligence Fundamentals",
+            "issuingOrganization": "IBM SkillsBuild (IBM)",
+            "issueDate": "18 September 2025",
+            "description": "The Artificial Intelligence Fundamentals certification demonstrates proficiency in core AI concepts, including machine learning fundamentals, data-driven decision-making, and responsible AI principles. Successfully completed the IBM SkillsBuild course to develop foundational knowledge of Artificial Intelligence and its real-world applications.",
+            "credentialId": "",
+            "credentialUrl": "https://drive.google.com/file/d/1gVA-4208LMg_4iligCWCktOSW3oJuGI1/view?usp=sharing",
+            "image": "certifications/AI_IBM.png"
+          },
+          {
+            "id": "cert-9",
+            "name": "Design Thinking – A Primer",
+            "issuingOrganization": "NPTEL (SWAYAM), Government of India",
+            "issueDate": "Jan–Feb 2025",
+            "description": "The Design Thinking – A Primer certification demonstrates proficiency in human-centered problem-solving, creative ideation, prototyping, and innovation-driven solution design. Successfully completed the NPTEL certification course with an Elite score of 72%, including 22.5/25 in Online Assignments and 49.22/75 in the Proctored Examination.",
+            "credentialId": "Elite Score: 72%",
+            "credentialUrl": "https://drive.google.com/file/d/1iNcj19Xn2KKD9D5klalcQlrSwk04fDBT/view?usp=sharing",
+            "image": "certifications/NPTEL_DTI.png"
+          },
+          {
+            "id": "cert-10",
+            "name": "Design & Implementation of Human-Computer Interfaces",
+            "issuingOrganization": "NPTEL (SWAYAM), Government of India",
+            "issueDate": "Jul–Oct 2025",
+            "description": "The Design & Implementation of Human-Computer Interfaces certification demonstrates proficiency in user-centered interface design, usability principles, interaction techniques, and the implementation of effective human-computer interaction systems. Successfully completed the NPTEL certification course with an Elite score of 64%, including 23.75/25 in Online Assignments and 40.56/75 in the Proctored Examination.",
+            "credentialId": "Elite Score: 64%",
+            "credentialUrl": "https://drive.google.com/file/d/1c72qU9iHf_yiuoA1wsy6QpJ9hKGG6RKA/view?usp=drive_link",
+            "image": "certifications/NPTEL_HCI.png"
+          },
+          {
+            "id": "cert-11",
+            "name": "The Joy of Computing Using Python",
+            "issuingOrganization": "NPTEL (SWAYAM), Government of India",
+            "issueDate": "Jul–Oct 2024",
+            "description": "The The Joy of Computing Using Python certification demonstrates proficiency in Python programming, computational thinking, problem-solving techniques, and algorithmic concepts through practical applications. Successfully completed the NPTEL certification course with a consolidated score of 51%, including 14.53/25 in Online Assignments and 36/75 in the Proctored Examination.",
+            "credentialId": "Score: 51%",
+            "credentialUrl": "https://drive.google.com/file/d/1HL3KaSOAnjWBYMjXuJ4ZAXYrPj_poRbC/view?usp=drive_link",
+            "image": "certifications/NPTEL_Python.png"
+          },
+          {
+            "id": "cert-12",
+            "name": "Prompt Engineering for Everyone",
+            "issuingOrganization": "Cognitive Class (IBM Developer Skills Network)",
+            "issueDate": "11 May 2026",
+            "description": "The Prompt Engineering for Everyone certification demonstrates proficiency in designing effective prompts for AI systems, understanding prompt engineering techniques, and optimizing interactions with generative AI models. Successfully completed the course offered by Cognitive Class, powered by IBM Developer Skills Network, to develop practical skills in AI-driven problem-solving and prompt design.",
+            "credentialId": "",
+            "credentialUrl": "https://drive.google.com/file/d/1WL8I8Xtz_roOd6pQBWHUFI3BoaSASlmt/view?usp=sharing",
+            "image": "certifications/Prompt_IBM.png"
+          }
+        ];
+
+        function fetchCertificatesData() {
+            fetch('certificates.json')
+                .then(res => res.json())
+                .then(data => {
+                    certificates = data || DEFAULT_CERTIFICATES;
+                    initSlideshow();
+                })
+                .catch(err => {
+                    console.log('Using local fallback certificates data');
+                    certificates = DEFAULT_CERTIFICATES;
+                    initSlideshow();
+                });
+        }
+
+        function initSlideshow() {
+            if (!certificates || certificates.length === 0) return;
+            document.getElementById('total-slide-num').innerText = certificates.length;
+            renderDots();
+            showSlide(currentIndex);
+            startTimer();
+        }
+
+        function showSlide(index) {
+            if (!certificates || certificates.length === 0) return;
+
+            const cert = certificates[index];
+            const slideContent = document.getElementById('slide-content');
+            
+            // Fade out
+            slideContent.style.opacity = '0';
+
+            setTimeout(() => {
+                // Image (or fallback canvas image)
+                const imgElem = document.getElementById('cert-img');
+                const sampleSrc = createSampleCertificateImage(cert.name, cert.issuingOrganization);
+                
+                imgElem.onerror = function() {
+                    this.src = sampleSrc;
+                };
+
+                imgElem.src = cert.image && cert.image.trim() !== '' ? cert.image : sampleSrc;
+                
+                // Name
+                document.getElementById('cert-name').innerText = cert.name || '';
+                
+                // Issuing Org
+                document.getElementById('cert-org').innerText = cert.issuingOrganization || 'Certification';
+                
+                // Date
+                document.getElementById('cert-date').innerText = cert.issueDate || '';
+                
+                // Description
+                document.getElementById('cert-desc').innerText = cert.description || 'Verified professional certification and skill accreditation.';
+                
+                // Credential URL "Cred" Button
+                const credBtn = document.getElementById('cert-cred-btn');
+                if (cert.credentialUrl && cert.credentialUrl.trim() !== '') {
+                    credBtn.href = cert.credentialUrl;
+                    credBtn.style.display = 'inline-flex';
+                } else {
+                    credBtn.style.display = 'none';
+                }
+
+                // Slide counter
+                document.getElementById('current-slide-num').innerText = index + 1;
+                updateDots();
+
+                // Fade in
+                slideContent.style.opacity = '1';
+            }, 200);
+        }
+
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % certificates.length;
+            showSlide(currentIndex);
+        }
+
+        function prevSlide() {
+            currentIndex = (currentIndex - 1 + certificates.length) % certificates.length;
+            showSlide(currentIndex);
+        }
+
+        function startTimer() {
+            stopTimer();
+            slideTimer = setInterval(() => {
+                nextSlide();
+            }, SLIDE_DURATION);
+        }
+
+        function stopTimer() {
+            if (slideTimer) {
+                clearInterval(slideTimer);
+                slideTimer = null;
+            }
+        }
+
+        function resetTimer() {
+            startTimer();
+        }
+
+        function renderDots() {
+            const dotsContainer = document.getElementById('slide-dots');
+            let html = '';
+            for (let i = 0; i < certificates.length; i++) {
+                html += `<button onclick="goToSlide(${i})" aria-label="Go to slide ${i+1}" class="w-3 h-3 rounded-full transition-all duration-300 ${i === currentIndex ? 'bg-primary w-8' : 'bg-white/20 hover:bg-white/40'}"></button>`;
+            }
+            dotsContainer.innerHTML = html;
+        }
+
+        function updateDots() {
+            const dots = document.querySelectorAll('#slide-dots button');
+            dots.forEach((dot, idx) => {
+                if (idx === currentIndex) {
+                    dot.className = 'w-8 h-3 rounded-full bg-primary transition-all duration-300 shadow-[0_0_10px_rgba(0,243,255,0.6)]';
+                } else {
+                    dot.className = 'w-3 h-3 rounded-full bg-white/20 hover:bg-white/40 transition-all duration-300';
+                }
+            });
+        }
+
+        function goToSlide(index) {
+            currentIndex = index;
+            showSlide(currentIndex);
+            resetTimer();
+        }
+
+        /* Modal Zoom Controls (Pauses & Resumes Slideshow) */
+        function openZoomModal() {
+            const currentCert = certificates[currentIndex];
+            if (!currentCert) return;
+
+            // Stop slideshow timer while modal is open
+            stopTimer();
+
+            const modalImg = document.getElementById('modal-zoom-img');
+            const sampleSrc = createSampleCertificateImage(currentCert.name, currentCert.issuingOrganization);
+
+            modalImg.onerror = function() {
+                this.src = sampleSrc;
+            };
+
+            modalImg.src = currentCert.image && currentCert.image.trim() !== '' ? currentCert.image : sampleSrc;
+
+            const modal = document.getElementById('zoom-modal');
+            modal.classList.remove('hidden');
+        }
+
+        function closeZoomModal() {
+            const modal = document.getElementById('zoom-modal');
+            modal.classList.add('hidden');
+
+            // Resume slideshow timer when modal closes
+            startTimer();
+        }
+
+        /* Fallback Certificate Image Generator */
+        function createSampleCertificateImage(title, org) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 1200;
+            canvas.height = 750;
+            const ctx = canvas.getContext('2d');
+
+            // Dark Cyberpunk Background
+            ctx.fillStyle = '#060614';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Border Glow
+            ctx.strokeStyle = '#00F3FF';
+            ctx.lineWidth = 10;
+            ctx.strokeRect(30, 30, canvas.width - 60, canvas.height - 60);
+
+            // Inner Frame
+            ctx.strokeStyle = '#9D00FF';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(45, 45, canvas.width - 90, canvas.height - 90);
+
+            // Header Text
+            ctx.fillStyle = '#00F3FF';
+            ctx.font = 'bold 24px Orbitron, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText((org || 'MICROSOFT').toUpperCase() + ' CERTIFICATION', canvas.width / 2, 120);
+
+            // Title
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = 'bold 30px Orbitron, sans-serif';
+            
+            // Multi-line title wrap
+            const words = (title || 'Certificate of Completion').split(' ');
+            let line = '';
+            let y = 250;
+            for (let n = 0; n < words.length; n++) {
+                let testLine = line + words[n] + ' ';
+                let metrics = ctx.measureText(testLine);
+                if (metrics.width > 700 && n > 0) {
+                    ctx.fillText(line, canvas.width / 2, y);
+                    line = words[n] + ' ';
+                    y += 45;
+                } else {
+                    line = testLine;
+                }
+            }
+            ctx.fillText(line, canvas.width / 2, y);
+
+            // Subtitle
+            ctx.fillStyle = '#9D00FF';
+            ctx.font = '20px Orbitron, sans-serif';
+            ctx.fillText('VERIFIED ACCREDITATION & CREDENTIAL', canvas.width / 2, y + 80);
+
+            // Signature badge
+            ctx.fillStyle = '#00F3FF';
+            ctx.font = '16px Orbitron, sans-serif';
+            ctx.fillText('VIGNESH AADEPU', canvas.width / 2, canvas.height - 80);
+
+            return canvas.toDataURL('image/png');
+        }
+    </script>
+</body>
+
+</html>
