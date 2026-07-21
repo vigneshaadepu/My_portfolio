@@ -59,6 +59,7 @@
         .text-gradient {
             background: linear-gradient(135deg, #00F3FF 0%, #9D00FF 100%);
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
@@ -184,10 +185,15 @@
                         </div>
 
                         <!-- Description Below All of Them -->
-                        <div id="metadata-divider-2" class="pt-3 border-t">
-                            <p id="cert-desc" class="text-gray-300 text-sm md:text-base leading-relaxed font-normal">
-                                Certificate description details.
-                            </p>
+                        <div id="metadata-divider-2" class="pt-4 border-t">
+                            <div id="cert-desc-box" class="p-4 rounded-xl border-l-4 transition-all duration-300">
+                                <span id="cert-desc-label" class="font-orbitron text-xs font-bold tracking-widest uppercase block mb-1.5 flex items-center">
+                                    <i class="ri-file-text-line mr-1.5 text-sm"></i> Credential Overview
+                                </span>
+                                <p id="cert-desc" class="text-gray-300 text-sm md:text-base leading-relaxed font-normal">
+                                    Certificate description details.
+                                </p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -204,7 +210,7 @@
             </button>
 
             <!-- Modal Zoomed Image Container -->
-            <div class="glass-card p-3 rounded-2xl border border-primary/40 shadow-[0_0_50px_rgba(0,243,255,0.4)] overflow-hidden max-h-[85vh] flex items-center justify-center">
+            <div class="glass-card p-3 rounded-2xl border border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.8)] overflow-hidden max-h-[85vh] flex items-center justify-center">
                 <img id="modal-zoom-img" src="" alt="Near View Certificate" class="max-w-full max-h-[80vh] object-contain rounded-xl">
             </div>
             
@@ -229,7 +235,7 @@
         const DEFAULT_CERTIFICATES = [
           {
             "id": "cert-1",
-            "themeKey": "aws",
+            "themeKey": "aws_devops",
             "name": "AWS Cloud Computing – DevOps (Summer Online Internship Program – 2025)",
             "issuingOrganization": "APSSDC (Government of Andhra Pradesh)",
             "issueDate": "12 July 2025",
@@ -240,7 +246,7 @@
           },
           {
             "id": "cert-2",
-            "themeKey": "aws",
+            "themeKey": "aws_foundations",
             "name": "AWS Academy Graduate – AWS Academy Cloud Foundations",
             "issuingOrganization": "AWS Academy (Amazon Web Services)",
             "issueDate": "01 June 2025",
@@ -251,7 +257,7 @@
           },
           {
             "id": "cert-3",
-            "themeKey": "jces",
+            "themeKey": "jces_pub",
             "name": "Certificate of Publication – Early Malnutrition Detection and Intervention Using Hybrid AI",
             "issuingOrganization": "Journal of Computer and Electrical Sciences (JCES)",
             "issueDate": "April 2026",
@@ -262,7 +268,7 @@
           },
           {
             "id": "cert-4",
-            "themeKey": "startup",
+            "themeKey": "startup_apis",
             "name": "Startup Business Management Programme (AVISHKANDHRA Learning Course)",
             "issuingOrganization": "Andhra Pradesh Innovation Society (APIS), Govt of AP",
             "issueDate": "21 August 2025",
@@ -273,7 +279,7 @@
           },
           {
             "id": "cert-5",
-            "themeKey": "nasscom",
+            "themeKey": "nasscom_data",
             "name": "Acquiring Data",
             "issuingOrganization": "NASSCOM FutureSkills Prime",
             "issueDate": "02 July 2026",
@@ -284,7 +290,7 @@
           },
           {
             "id": "cert-6",
-            "themeKey": "google",
+            "themeKey": "google_genai",
             "name": "Generative AI by Google Cloud",
             "issuingOrganization": "L4G in collaboration with Google Skills Platform",
             "issueDate": "March 2026",
@@ -295,7 +301,7 @@
           },
           {
             "id": "cert-7",
-            "themeKey": "infosys",
+            "themeKey": "infosys_dt",
             "name": "Design Thinking",
             "issuingOrganization": "Infosys Springboard (Infosys Limited)",
             "issueDate": "02 January 2025",
@@ -306,7 +312,7 @@
           },
           {
             "id": "cert-8",
-            "themeKey": "ibm",
+            "themeKey": "ibm_ai",
             "name": "Artificial Intelligence Fundamentals",
             "issuingOrganization": "IBM SkillsBuild (IBM)",
             "issueDate": "18 September 2025",
@@ -317,7 +323,7 @@
           },
           {
             "id": "cert-9",
-            "themeKey": "nptel",
+            "themeKey": "nptel_dt",
             "name": "Design Thinking – A Primer",
             "issuingOrganization": "NPTEL (SWAYAM), Government of India",
             "issueDate": "Jan–Feb 2025",
@@ -328,7 +334,7 @@
           },
           {
             "id": "cert-10",
-            "themeKey": "nptel",
+            "themeKey": "nptel_hci",
             "name": "Design & Implementation of Human-Computer Interfaces",
             "issuingOrganization": "NPTEL (SWAYAM), Government of India",
             "issueDate": "Jul–Oct 2025",
@@ -339,7 +345,7 @@
           },
           {
             "id": "cert-11",
-            "themeKey": "nptel",
+            "themeKey": "nptel_python",
             "name": "The Joy of Computing Using Python",
             "issuingOrganization": "NPTEL (SWAYAM), Government of India",
             "issueDate": "Jul–Oct 2024",
@@ -350,7 +356,7 @@
           },
           {
             "id": "cert-12",
-            "themeKey": "ibm",
+            "themeKey": "ibm_prompt",
             "name": "Prompt Engineering for Everyone",
             "issuingOrganization": "Cognitive Class (IBM Developer Skills Network)",
             "issueDate": "11 May 2026",
@@ -361,151 +367,199 @@
           }
         ];
 
-        // Curated Color Palettes Engine per Certificate Brand
+        // 12 Distinct Unique Color Palettes for Every Single Certificate
         const THEMES = {
-            aws: {
-                bgGlow: '0 0 45px rgba(255, 153, 0, 0.35)',
-                borderColor: 'rgba(255, 153, 0, 0.6)',
-                titleGradient: 'linear-gradient(135deg, #FF9900 0%, #FFC837 50%, #FFD700 100%)',
-                orgBadgeBg: 'rgba(255, 153, 0, 0.15)',
-                orgBadgeBorder: 'rgba(255, 153, 0, 0.5)',
-                orgBadgeText: '#FF9900',
-                dateIconColor: '#FFD700',
-                credBtnBg: 'linear-gradient(135deg, rgba(255, 153, 0, 0.25) 0%, rgba(255, 215, 0, 0.25) 100%)',
-                credBtnBorder: '#FF9900',
-                credBtnText: '#FFD700',
-                credBtnGlow: '0 0 25px rgba(255, 153, 0, 0.5)',
-                descBorder: 'rgba(255, 153, 0, 0.25)',
-                descTitleColor: '#FF9900',
-                arrowColor: '#FF9900'
+            aws_devops: {
+                bgGlow: '0 12px 35px -5px rgba(245, 158, 11, 0.18), 0 0 15px rgba(245, 158, 11, 0.08)',
+                borderColor: 'rgba(245, 158, 11, 0.35)',
+                titleGradient: 'linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%)',
+                orgBadgeBg: 'rgba(245, 158, 11, 0.10)',
+                orgBadgeBorder: 'rgba(245, 158, 11, 0.30)',
+                orgBadgeText: '#FCD34D',
+                dateIconColor: '#FBBF24',
+                credBtnBg: 'linear-gradient(135deg, rgba(245, 158, 11, 0.15) 0%, rgba(251, 191, 36, 0.10) 100%)',
+                credBtnBorder: 'rgba(245, 158, 11, 0.40)',
+                credBtnText: '#FCD34D',
+                credBtnGlow: '0 4px 15px rgba(245, 158, 11, 0.15)',
+                descBorder: 'rgba(245, 158, 11, 0.15)',
+                descTitleColor: '#F59E0B',
+                arrowColor: '#FBBF24'
             },
-            google: {
-                bgGlow: '0 0 45px rgba(66, 133, 244, 0.35)',
-                borderColor: 'rgba(66, 133, 244, 0.6)',
-                titleGradient: 'linear-gradient(135deg, #4285F4 0%, #34A853 50%, #00F3FF 100%)',
-                orgBadgeBg: 'rgba(66, 133, 244, 0.15)',
-                orgBadgeBorder: 'rgba(66, 133, 244, 0.5)',
-                orgBadgeText: '#4285F4',
-                dateIconColor: '#00F3FF',
-                credBtnBg: 'linear-gradient(135deg, rgba(66, 133, 244, 0.25) 0%, rgba(0, 243, 255, 0.25) 100%)',
-                credBtnBorder: '#4285F4',
-                credBtnText: '#00F3FF',
-                credBtnGlow: '0 0 25px rgba(66, 133, 244, 0.5)',
-                descBorder: 'rgba(66, 133, 244, 0.25)',
-                descTitleColor: '#4285F4',
-                arrowColor: '#4285F4'
+            aws_foundations: {
+                bgGlow: '0 12px 35px -5px rgba(37, 99, 235, 0.18), 0 0 15px rgba(37, 99, 235, 0.08)',
+                borderColor: 'rgba(37, 99, 235, 0.35)',
+                titleGradient: 'linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%)',
+                orgBadgeBg: 'rgba(37, 99, 235, 0.10)',
+                orgBadgeBorder: 'rgba(37, 99, 235, 0.30)',
+                orgBadgeText: '#93C5FD',
+                dateIconColor: '#60A5FA',
+                credBtnBg: 'linear-gradient(135deg, rgba(37, 99, 235, 0.15) 0%, rgba(96, 165, 250, 0.10) 100%)',
+                credBtnBorder: 'rgba(37, 99, 235, 0.40)',
+                credBtnText: '#93C5FD',
+                credBtnGlow: '0 4px 15px rgba(37, 99, 235, 0.15)',
+                descBorder: 'rgba(37, 99, 235, 0.15)',
+                descTitleColor: '#60A5FA',
+                arrowColor: '#60A5FA'
             },
-            nptel: {
-                bgGlow: '0 0 45px rgba(255, 0, 127, 0.35)',
-                borderColor: 'rgba(255, 0, 127, 0.6)',
-                titleGradient: 'linear-gradient(135deg, #FF007F 0%, #FF4500 50%, #FFD700 100%)',
-                orgBadgeBg: 'rgba(255, 0, 127, 0.15)',
-                orgBadgeBorder: 'rgba(255, 0, 127, 0.5)',
-                orgBadgeText: '#FF007F',
-                dateIconColor: '#FFD700',
-                credBtnBg: 'linear-gradient(135deg, rgba(255, 0, 127, 0.25) 0%, rgba(255, 215, 0, 0.25) 100%)',
-                credBtnBorder: '#FF007F',
-                credBtnText: '#FFD700',
-                credBtnGlow: '0 0 25px rgba(255, 0, 127, 0.5)',
-                descBorder: 'rgba(255, 0, 127, 0.25)',
-                descTitleColor: '#FF007F',
-                arrowColor: '#FF007F'
+            jces_pub: {
+                bgGlow: '0 12px 35px -5px rgba(249, 115, 22, 0.18), 0 0 15px rgba(249, 115, 22, 0.08)',
+                borderColor: 'rgba(249, 115, 22, 0.35)',
+                titleGradient: 'linear-gradient(135deg, #F97316 0%, #FB923C 100%)',
+                orgBadgeBg: 'rgba(249, 115, 22, 0.10)',
+                orgBadgeBorder: 'rgba(249, 115, 22, 0.30)',
+                orgBadgeText: '#FFEDD5',
+                dateIconColor: '#FB923C',
+                credBtnBg: 'linear-gradient(135deg, rgba(249, 115, 22, 0.15) 0%, rgba(251, 146, 60, 0.10) 100%)',
+                credBtnBorder: 'rgba(249, 115, 22, 0.40)',
+                credBtnText: '#FFEDD5',
+                credBtnGlow: '0 4px 15px rgba(249, 115, 22, 0.15)',
+                descBorder: 'rgba(249, 115, 22, 0.15)',
+                descTitleColor: '#F97316',
+                arrowColor: '#FB923C'
             },
-            ibm: {
-                bgGlow: '0 0 45px rgba(0, 180, 216, 0.35)',
-                borderColor: 'rgba(0, 180, 216, 0.6)',
-                titleGradient: 'linear-gradient(135deg, #054ADA 0%, #00B4D8 50%, #00F3FF 100%)',
-                orgBadgeBg: 'rgba(0, 180, 216, 0.15)',
-                orgBadgeBorder: 'rgba(0, 180, 216, 0.5)',
-                orgBadgeText: '#00B4D8',
-                dateIconColor: '#00F3FF',
-                credBtnBg: 'linear-gradient(135deg, rgba(5, 74, 218, 0.25) 0%, rgba(0, 243, 255, 0.25) 100%)',
-                credBtnBorder: '#00B4D8',
-                credBtnText: '#00F3FF',
-                credBtnGlow: '0 0 25px rgba(0, 180, 216, 0.5)',
-                descBorder: 'rgba(0, 180, 216, 0.25)',
-                descTitleColor: '#00B4D8',
-                arrowColor: '#00B4D8'
+            startup_apis: {
+                bgGlow: '0 12px 35px -5px rgba(168, 85, 247, 0.18), 0 0 15px rgba(168, 85, 247, 0.08)',
+                borderColor: 'rgba(168, 85, 247, 0.35)',
+                titleGradient: 'linear-gradient(135deg, #A855F7 0%, #C084FC 100%)',
+                orgBadgeBg: 'rgba(168, 85, 247, 0.10)',
+                orgBadgeBorder: 'rgba(168, 85, 247, 0.30)',
+                orgBadgeText: '#E9D5FF',
+                dateIconColor: '#C084FC',
+                credBtnBg: 'linear-gradient(135deg, rgba(168, 85, 247, 0.15) 0%, rgba(192, 132, 252, 0.10) 100%)',
+                credBtnBorder: 'rgba(168, 85, 247, 0.40)',
+                credBtnText: '#E9D5FF',
+                credBtnGlow: '0 4px 15px rgba(168, 85, 247, 0.15)',
+                descBorder: 'rgba(168, 85, 247, 0.15)',
+                descTitleColor: '#A855F7',
+                arrowColor: '#C084FC'
             },
-            nasscom: {
-                bgGlow: '0 0 45px rgba(16, 185, 129, 0.35)',
-                borderColor: 'rgba(16, 185, 129, 0.6)',
-                titleGradient: 'linear-gradient(135deg, #10B981 0%, #059669 50%, #34D399 100%)',
-                orgBadgeBg: 'rgba(16, 185, 129, 0.15)',
-                orgBadgeBorder: 'rgba(16, 185, 129, 0.5)',
-                orgBadgeText: '#34D399',
-                dateIconColor: '#10B981',
-                credBtnBg: 'linear-gradient(135deg, rgba(16, 185, 129, 0.25) 0%, rgba(52, 211, 153, 0.25) 100%)',
-                credBtnBorder: '#10B981',
-                credBtnText: '#34D399',
-                credBtnGlow: '0 0 25px rgba(16, 185, 129, 0.5)',
-                descBorder: 'rgba(16, 185, 129, 0.25)',
-                descTitleColor: '#34D399',
+            nasscom_data: {
+                bgGlow: '0 12px 35px -5px rgba(16, 185, 129, 0.18), 0 0 15px rgba(16, 185, 129, 0.08)',
+                borderColor: 'rgba(16, 185, 129, 0.35)',
+                titleGradient: 'linear-gradient(135deg, #10B981 0%, #34D399 100%)',
+                orgBadgeBg: 'rgba(16, 185, 129, 0.10)',
+                orgBadgeBorder: 'rgba(16, 185, 129, 0.30)',
+                orgBadgeText: '#6EE7B7',
+                dateIconColor: '#34D399',
+                credBtnBg: 'linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(52, 211, 153, 0.10) 100%)',
+                credBtnBorder: 'rgba(16, 185, 129, 0.40)',
+                credBtnText: '#6EE7B7',
+                credBtnGlow: '0 4px 15px rgba(16, 185, 129, 0.15)',
+                descBorder: 'rgba(16, 185, 129, 0.15)',
+                descTitleColor: '#10B981',
                 arrowColor: '#34D399'
             },
-            infosys: {
-                bgGlow: '0 0 45px rgba(99, 102, 241, 0.35)',
-                borderColor: 'rgba(99, 102, 241, 0.6)',
-                titleGradient: 'linear-gradient(135deg, #6366F1 0%, #818CF8 50%, #38BDF8 100%)',
-                orgBadgeBg: 'rgba(99, 102, 241, 0.15)',
-                orgBadgeBorder: 'rgba(99, 102, 241, 0.5)',
-                orgBadgeText: '#818CF8',
-                dateIconColor: '#38BDF8',
-                credBtnBg: 'linear-gradient(135deg, rgba(99, 102, 241, 0.25) 0%, rgba(56, 189, 248, 0.25) 100%)',
-                credBtnBorder: '#6366F1',
-                credBtnText: '#38BDF8',
-                credBtnGlow: '0 0 25px rgba(99, 102, 241, 0.5)',
-                descBorder: 'rgba(99, 102, 241, 0.25)',
-                descTitleColor: '#818CF8',
+            google_genai: {
+                bgGlow: '0 12px 35px -5px rgba(56, 189, 248, 0.18), 0 0 15px rgba(56, 189, 248, 0.08)',
+                borderColor: 'rgba(56, 189, 248, 0.35)',
+                titleGradient: 'linear-gradient(135deg, #38BDF8 0%, #818CF8 100%)',
+                orgBadgeBg: 'rgba(56, 189, 248, 0.10)',
+                orgBadgeBorder: 'rgba(56, 189, 248, 0.30)',
+                orgBadgeText: '#BAE6FD',
+                dateIconColor: '#818CF8',
+                credBtnBg: 'linear-gradient(135deg, rgba(56, 189, 248, 0.15) 0%, rgba(129, 140, 248, 0.10) 100%)',
+                credBtnBorder: 'rgba(56, 189, 248, 0.40)',
+                credBtnText: '#BAE6FD',
+                credBtnGlow: '0 4px 15px rgba(56, 189, 248, 0.15)',
+                descBorder: 'rgba(56, 189, 248, 0.15)',
+                descTitleColor: '#38BDF8',
+                arrowColor: '#38BDF8'
+            },
+            infosys_dt: {
+                bgGlow: '0 12px 35px -5px rgba(99, 102, 241, 0.18), 0 0 15px rgba(99, 102, 241, 0.08)',
+                borderColor: 'rgba(99, 102, 241, 0.35)',
+                titleGradient: 'linear-gradient(135deg, #6366F1 0%, #818CF8 100%)',
+                orgBadgeBg: 'rgba(99, 102, 241, 0.10)',
+                orgBadgeBorder: 'rgba(99, 102, 241, 0.30)',
+                orgBadgeText: '#C7D2FE',
+                dateIconColor: '#818CF8',
+                credBtnBg: 'linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(129, 140, 248, 0.10) 100%)',
+                credBtnBorder: 'rgba(99, 102, 241, 0.40)',
+                credBtnText: '#C7D2FE',
+                credBtnGlow: '0 4px 15px rgba(99, 102, 241, 0.15)',
+                descBorder: 'rgba(99, 102, 241, 0.15)',
+                descTitleColor: '#6366F1',
                 arrowColor: '#818CF8'
             },
-            jces: {
-                bgGlow: '0 0 45px rgba(244, 63, 94, 0.35)',
-                borderColor: 'rgba(244, 63, 94, 0.6)',
-                titleGradient: 'linear-gradient(135deg, #F43F5E 0%, #FB7185 50%, #F59E0B 100%)',
-                orgBadgeBg: 'rgba(244, 63, 94, 0.15)',
-                orgBadgeBorder: 'rgba(244, 63, 94, 0.5)',
-                orgBadgeText: '#FB7185',
-                dateIconColor: '#F59E0B',
-                credBtnBg: 'linear-gradient(135deg, rgba(244, 63, 94, 0.25) 0%, rgba(245, 158, 11, 0.25) 100%)',
-                credBtnBorder: '#F43F5E',
-                credBtnText: '#F59E0B',
-                credBtnGlow: '0 0 25px rgba(244, 63, 94, 0.5)',
-                descBorder: 'rgba(244, 63, 94, 0.25)',
-                descTitleColor: '#FB7185',
+            ibm_ai: {
+                bgGlow: '0 12px 35px -5px rgba(6, 182, 212, 0.18), 0 0 15px rgba(6, 182, 212, 0.08)',
+                borderColor: 'rgba(6, 182, 212, 0.35)',
+                titleGradient: 'linear-gradient(135deg, #06B6D4 0%, #22D3EE 100%)',
+                orgBadgeBg: 'rgba(6, 182, 212, 0.10)',
+                orgBadgeBorder: 'rgba(6, 182, 212, 0.30)',
+                orgBadgeText: '#A5F3FC',
+                dateIconColor: '#22D3EE',
+                credBtnBg: 'linear-gradient(135deg, rgba(6, 182, 212, 0.15) 0%, rgba(34, 211, 238, 0.10) 100%)',
+                credBtnBorder: 'rgba(6, 182, 212, 0.40)',
+                credBtnText: '#A5F3FC',
+                credBtnGlow: '0 4px 15px rgba(6, 182, 212, 0.15)',
+                descBorder: 'rgba(6, 182, 212, 0.15)',
+                descTitleColor: '#06B6D4',
+                arrowColor: '#22D3EE'
+            },
+            nptel_dt: {
+                bgGlow: '0 12px 35px -5px rgba(225, 29, 72, 0.18), 0 0 15px rgba(225, 29, 72, 0.08)',
+                borderColor: 'rgba(225, 29, 72, 0.35)',
+                titleGradient: 'linear-gradient(135deg, #E11D48 0%, #FB7185 100%)',
+                orgBadgeBg: 'rgba(225, 29, 72, 0.10)',
+                orgBadgeBorder: 'rgba(225, 29, 72, 0.30)',
+                orgBadgeText: '#FECDD3',
+                dateIconColor: '#FB7185',
+                credBtnBg: 'linear-gradient(135deg, rgba(225, 29, 72, 0.15) 0%, rgba(251, 113, 133, 0.10) 100%)',
+                credBtnBorder: 'rgba(225, 29, 72, 0.40)',
+                credBtnText: '#FECDD3',
+                credBtnGlow: '0 4px 15px rgba(225, 29, 72, 0.15)',
+                descBorder: 'rgba(225, 29, 72, 0.15)',
+                descTitleColor: '#E11D48',
                 arrowColor: '#FB7185'
             },
-            startup: {
-                bgGlow: '0 0 45px rgba(168, 85, 247, 0.35)',
-                borderColor: 'rgba(168, 85, 247, 0.6)',
-                titleGradient: 'linear-gradient(135deg, #A855F7 0%, #D946EF 50%, #EC4899 100%)',
-                orgBadgeBg: 'rgba(168, 85, 247, 0.15)',
-                orgBadgeBorder: 'rgba(168, 85, 247, 0.5)',
-                orgBadgeText: '#D946EF',
-                dateIconColor: '#EC4899',
-                credBtnBg: 'linear-gradient(135deg, rgba(168, 85, 247, 0.25) 0%, rgba(236, 72, 153, 0.25) 100%)',
-                credBtnBorder: '#A855F7',
-                credBtnText: '#EC4899',
-                credBtnGlow: '0 0 25px rgba(168, 85, 247, 0.5)',
-                descBorder: 'rgba(168, 85, 247, 0.25)',
+            nptel_hci: {
+                bgGlow: '0 12px 35px -5px rgba(217, 70, 239, 0.18), 0 0 15px rgba(217, 70, 239, 0.08)',
+                borderColor: 'rgba(217, 70, 239, 0.35)',
+                titleGradient: 'linear-gradient(135deg, #D946EF 0%, #F472B6 100%)',
+                orgBadgeBg: 'rgba(217, 70, 239, 0.10)',
+                orgBadgeBorder: 'rgba(217, 70, 239, 0.30)',
+                orgBadgeText: '#FBCFE8',
+                dateIconColor: '#F472B6',
+                credBtnBg: 'linear-gradient(135deg, rgba(217, 70, 239, 0.15) 0%, rgba(244, 114, 182, 0.10) 100%)',
+                credBtnBorder: 'rgba(217, 70, 239, 0.40)',
+                credBtnText: '#FBCFE8',
+                credBtnGlow: '0 4px 15px rgba(217, 70, 239, 0.15)',
+                descBorder: 'rgba(217, 70, 239, 0.15)',
                 descTitleColor: '#D946EF',
-                arrowColor: '#D946EF'
+                arrowColor: '#F472B6'
             },
-            defaultTheme: {
-                bgGlow: '0 0 45px rgba(0, 243, 255, 0.35)',
-                borderColor: 'rgba(0, 243, 255, 0.6)',
-                titleGradient: 'linear-gradient(135deg, #00F3FF 0%, #9D00FF 100%)',
-                orgBadgeBg: 'rgba(0, 243, 255, 0.15)',
-                orgBadgeBorder: 'rgba(0, 243, 255, 0.5)',
-                orgBadgeText: '#00F3FF',
-                dateIconColor: '#00F3FF',
-                credBtnBg: 'linear-gradient(135deg, rgba(0, 243, 255, 0.25) 0%, rgba(157, 0, 255, 0.25) 100%)',
-                credBtnBorder: '#00F3FF',
-                credBtnText: '#00F3FF',
-                credBtnGlow: '0 0 25px rgba(0, 243, 255, 0.5)',
-                descBorder: 'rgba(0, 243, 255, 0.25)',
-                descTitleColor: '#00F3FF',
-                arrowColor: '#00F3FF'
+            nptel_python: {
+                bgGlow: '0 12px 35px -5px rgba(132, 204, 22, 0.18), 0 0 15px rgba(132, 204, 22, 0.08)',
+                borderColor: 'rgba(132, 204, 22, 0.35)',
+                titleGradient: 'linear-gradient(135deg, #84CC16 0%, #A3E635 100%)',
+                orgBadgeBg: 'rgba(132, 204, 22, 0.10)',
+                orgBadgeBorder: 'rgba(132, 204, 22, 0.30)',
+                orgBadgeText: '#D9F99D',
+                dateIconColor: '#A3E635',
+                credBtnBg: 'linear-gradient(135deg, rgba(132, 204, 22, 0.15) 0%, rgba(163, 230, 53, 0.10) 100%)',
+                credBtnBorder: 'rgba(132, 204, 22, 0.40)',
+                credBtnText: '#D9F99D',
+                credBtnGlow: '0 4px 15px rgba(132, 204, 22, 0.15)',
+                descBorder: 'rgba(132, 204, 22, 0.15)',
+                descTitleColor: '#84CC16',
+                arrowColor: '#A3E635'
+            },
+            ibm_prompt: {
+                bgGlow: '0 12px 35px -5px rgba(139, 92, 246, 0.18), 0 0 15px rgba(139, 92, 246, 0.08)',
+                borderColor: 'rgba(139, 92, 246, 0.35)',
+                titleGradient: 'linear-gradient(135deg, #8B5CF6 0%, #F59E0B 100%)',
+                orgBadgeBg: 'rgba(139, 92, 246, 0.10)',
+                orgBadgeBorder: 'rgba(139, 92, 246, 0.30)',
+                orgBadgeText: '#DDD6FE',
+                dateIconColor: '#F59E0B',
+                credBtnBg: 'linear-gradient(135deg, rgba(139, 92, 246, 0.15) 0%, rgba(245, 158, 11, 0.10) 100%)',
+                credBtnBorder: 'rgba(139, 92, 246, 0.40)',
+                credBtnText: '#DDD6FE',
+                credBtnGlow: '0 4px 15px rgba(139, 92, 246, 0.15)',
+                descBorder: 'rgba(139, 92, 246, 0.15)',
+                descTitleColor: '#8B5CF6',
+                arrowColor: '#8B5CF6'
             }
         };
 
@@ -567,23 +621,13 @@
             startTimer();
         }
 
-        function getThemeForCert(cert) {
-            if (!cert) return THEMES.defaultTheme;
+        function getThemeForCert(cert, index = 0) {
+            if (!cert) return THEMES.aws_devops;
             if (cert.themeKey && THEMES[cert.themeKey]) return THEMES[cert.themeKey];
             
-            const org = (cert.issuingOrganization || '').toLowerCase();
-            const name = (cert.name || '').toLowerCase();
-
-            if (org.includes('aws') || name.includes('aws')) return THEMES.aws;
-            if (org.includes('google') || name.includes('google')) return THEMES.google;
-            if (org.includes('nptel') || org.includes('swayam')) return THEMES.nptel;
-            if (org.includes('ibm') || org.includes('cognitive')) return THEMES.ibm;
-            if (org.includes('nasscom') || org.includes('futureskills')) return THEMES.nasscom;
-            if (org.includes('infosys')) return THEMES.infosys;
-            if (org.includes('journal') || org.includes('jces')) return THEMES.jces;
-            if (org.includes('startup') || org.includes('apis')) return THEMES.startup;
-
-            return THEMES.defaultTheme;
+            const themeKeys = Object.keys(THEMES);
+            const safeIndex = typeof index === 'number' ? index : 0;
+            return THEMES[themeKeys[safeIndex % themeKeys.length]];
         }
 
         function applyTheme(theme) {
@@ -594,6 +638,7 @@
             const nameElem = document.getElementById('cert-name');
             nameElem.style.background = theme.titleGradient;
             nameElem.style.webkitBackgroundClip = 'text';
+            nameElem.style.backgroundClip = 'text';
             nameElem.style.webkitTextFillColor = 'transparent';
 
             const orgElem = document.getElementById('cert-org');
@@ -626,6 +671,17 @@
             document.getElementById('metadata-divider-1').style.borderColor = theme.descBorder;
             document.getElementById('metadata-divider-2').style.borderColor = theme.descBorder;
 
+            const descBox = document.getElementById('cert-desc-box');
+            if (descBox) {
+                descBox.style.backgroundColor = theme.orgBadgeBg;
+                descBox.style.borderLeftColor = theme.descTitleColor;
+            }
+
+            const descLabel = document.getElementById('cert-desc-label');
+            if (descLabel) {
+                descLabel.style.color = theme.descTitleColor;
+            }
+
             document.getElementById('prev-slide').style.color = theme.arrowColor;
             document.getElementById('prev-slide').style.borderColor = theme.orgBadgeBorder;
             document.getElementById('next-slide').style.color = theme.arrowColor;
@@ -637,7 +693,7 @@
 
             const cert = certificates[index];
             const slideContent = document.getElementById('slide-content');
-            const theme = getThemeForCert(cert);
+            const theme = getThemeForCert(cert, index);
 
             // 3D Exit Animation
             slideContent.className = direction === 'next' ? 'slide-3d-exit-next' : 'slide-3d-exit-prev';
